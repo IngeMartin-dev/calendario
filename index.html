@@ -36,6 +36,9 @@ h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(40px,8vw,68
 .polaroid{align-self:center;margin:10px 0 0;background:#fff;padding:12px 12px 38px;box-shadow:0 10px 28px rgba(58,20,34,.28);transform:rotate(-2deg);width:min(100%,340px)}
 .polaroid[hidden]{display:none}
 .polaroid img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;object-position:center;background:linear-gradient(145deg,#fff8ed,#f6e8d8)}
+.audio-note{align-self:center;width:min(100%,420px);margin-top:2px;padding:16px 18px;border:1px solid #e4cfb7;border-radius:16px;background:#fffaf2;text-align:center}
+.audio-note p{margin:0 0 10px;font-family:var(--serif);font-size:22px;font-style:italic;color:var(--wine)}
+.audio-note audio{display:block;width:100%;height:42px}
 .panel.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{transform:translateY(14px) scale(.97);opacity:.3}to{transform:none;opacity:1}}
 h3{margin:0 0 22px;font-family:var(--serif);font-style:italic;font-weight:600;font-size:30px;color:var(--accent);text-align:center}
@@ -120,6 +123,13 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     <h2 id="pTitle"></h2>
     <p class="msg" id="pText"></p>
     <figure class="polaroid" id="pFoto" hidden><img alt=""></figure>
+    <div class="audio-note" id="pAudio" hidden>
+      <p>Un audio para ti</p>
+      <audio controls preload="none" aria-label="Audio personal para el tercer regalo">
+        <source src="fotos/3dia.ogg" type="audio/ogg">
+        Tu navegador no puede reproducir este audio OGG.
+      </audio>
+    </div>
   </section>
 
   <section>
@@ -345,6 +355,11 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     // Las demás cajas usan fotos/dia-01.jpg ... fotos/dia-28.jpg.
     var foto = document.getElementById('pFoto');
     foto.hidden = true;
+    var audioNote = document.getElementById('pAudio');
+    var audioPlayer = audioNote.querySelector('audio');
+    audioPlayer.pause();
+    audioPlayer.currentTime = 0;
+    audioNote.hidden = selected !== 2;
     if (selected !== null) {
       var day = selected, probe = new Image();
       probe.onload = function () {
