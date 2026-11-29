@@ -83,6 +83,52 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
 .secret .tag{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--wine)}
 .secret button{margin-top:6px;min-height:44px;padding:0 26px;border-radius:999px;border:0;background:var(--wine);color:var(--cream);font:700 15px var(--sans);cursor:pointer}
 .secret button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.act{align-self:flex-start;margin-top:8px;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:var(--wine);color:var(--cream);font:700 16px var(--sans);cursor:pointer;transition:transform .15s ease}
+.act:hover{transform:translateY(-2px)}
+.act:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.act[hidden]{display:none}
+.qveil{position:fixed;inset:0;z-index:20;background:rgba(20,5,10,.82);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.qveil.on{display:flex;animation:fade .3s ease}
+.quiz{position:relative;width:min(100%,560px);max-height:calc(100vh - 32px);overflow-y:auto;background:var(--cream);color:var(--ink);border-radius:22px;padding:28px 26px 30px;box-shadow:0 24px 70px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:18px}
+#qPlay{display:flex;flex-direction:column;gap:18px}
+#qPlay[hidden],.q-res[hidden]{display:none}
+.q-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.q-count{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
+.q-x{min-width:44px;min-height:44px;border:0;background:none;color:var(--ink);font:700 24px var(--sans);cursor:pointer;border-radius:50%}
+.q-x:focus-visible{outline:3px solid var(--wine)}
+.q-bar{height:6px;border-radius:99px;background:#e8d5c0;overflow:hidden}
+.q-bar i{display:block;height:100%;width:0;background:var(--wine);transition:width .35s ease}
+.q-text{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(26px,5vw,34px);line-height:1.15}
+.q-text:focus{outline:none}
+.q-opts{display:grid;gap:10px}
+.q-opt{min-height:52px;padding:12px 16px;text-align:left;border:2px solid #e0c9b0;border-radius:14px;background:#fff;color:var(--ink);font:600 17px/1.3 var(--sans);cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.q-opt:hover{border-color:var(--wine);transform:translateX(3px)}
+.q-opt:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+.q-opt.pick{background:var(--wine);border-color:var(--wine);color:var(--cream)}
+.q-opts.lock .q-opt{pointer-events:none}
+.q-res{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.q-score{margin:0;font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--wine)}
+.q-title{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(30px,6vw,40px);line-height:1.1}
+.q-title:focus{outline:none}
+.q-img{display:block;width:min(100%,300px);max-height:300px;object-fit:cover;border-radius:16px;box-shadow:0 10px 28px rgba(58,20,34,.3);background:#eadfcf}
+.q-img[hidden]{display:none}
+.q-msg{margin:0;font-size:18px;line-height:1.6;color:#4a2230;white-space:pre-line}
+.q-msg[hidden]{display:none}
+.q-poem{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.55}
+.q-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px}
+.q-btn{min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--wine);background:var(--wine);color:var(--cream);font:700 15px var(--sans);cursor:pointer}
+.q-btn.ghost{background:none;color:var(--wine)}
+.q-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.kissbox{display:flex;flex-direction:column;align-items:center;gap:4px}
+.kissbox[hidden]{display:none}
+.kiss{width:110px;height:auto;animation:kissIn .9s cubic-bezier(.2,1.5,.4,1) both,kissBeat 1.4s ease-in-out .9s infinite}
+@keyframes kissIn{from{transform:translateX(-90px) rotate(-25deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes kissBeat{50%{transform:scale(1.14)}}
+.mwah{font-family:var(--serif);font-style:italic;font-weight:700;font-size:26px;color:var(--wine);animation:fade .6s ease .8s both}
+.fh{position:fixed;bottom:-40px;z-index:30;pointer-events:none;animation:rise var(--t) ease-in both}
+@keyframes rise{from{opacity:1}to{transform:translate(var(--x),-115vh) rotate(var(--r));opacity:.2}}
+@media (max-width:560px){.quiz{padding:22px 18px 24px}.q-poem{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.kiss,.mwah,.fh{animation:none}.q-opt,.q-bar i{transition:none}}
 @media (max-width:560px){
   .panel{padding:28px 22px}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px}
@@ -122,6 +168,7 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     <p class="meta" id="pMeta"></p>
     <h2 id="pTitle"></h2>
     <p class="msg" id="pText"></p>
+    <button type="button" class="act" id="pAction" hidden></button>
     <figure class="polaroid" id="pFoto" hidden><img alt=""></figure>
     <div class="audio-note" id="pAudio" hidden>
       <p>Un audio para ti</p>
@@ -142,6 +189,35 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     <p>Con todo mi amor, por nuestros 9 meses</p>
   </footer>
 </main>
+
+<div class="qveil" id="qveil" role="dialog" aria-modal="true" aria-labelledby="qTitle">
+  <div class="quiz">
+    <div id="qPlay">
+      <div class="q-top">
+        <span class="q-count" id="qCount"></span>
+        <button type="button" class="q-x" id="qClose" aria-label="Cerrar el quiz">&times;</button>
+      </div>
+      <div class="q-bar" aria-hidden="true"><i id="qBar"></i></div>
+      <h2 class="q-text" id="qTitle" tabindex="-1"></h2>
+      <div class="q-opts" id="qOpts"></div>
+    </div>
+    <div class="q-res" id="qRes" hidden aria-live="polite">
+      <p class="q-score" id="rScore"></p>
+      <h2 class="q-title" id="rTitle" tabindex="-1"></h2>
+      <div class="kissbox" id="rKiss" hidden>
+        <svg class="kiss" viewBox="0 0 100 64" aria-hidden="true"><path d="M8 30C18 6 40 10 50 22C60 10 82 6 92 30C72 35 60 33 50 33C40 33 28 35 8 30Z" fill="#c0344f"/><path d="M8 30C28 35 40 33 50 33C60 33 72 35 92 30C82 58 62 60 50 60C38 60 18 58 8 30Z" fill="#a82a42"/><path d="M22 27C30 19 38 19 44 23" stroke="#ffd6dc" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg>
+        <span class="mwah">¡Muac!</span>
+      </div>
+      <img class="q-img" id="rImg" alt="" hidden>
+      <p class="q-msg" id="rMsg"></p>
+      <p class="q-msg q-poem" id="rPoem" hidden></p>
+      <div class="q-btns">
+        <button type="button" class="q-btn" id="rAgain">Intentar de nuevo</button>
+        <button type="button" class="q-btn ghost" id="rClose">Cerrar</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="sTag">
   <div class="secret">
@@ -164,7 +240,7 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     ['Hoy empieza nuestra cuenta regresiva', 'Hace nueve meses empezó mi historia favorita, y quise celebrarla como mereces: con una sorpresa para cada día hasta Nochebuena. Tu primera misión es escribir en un papel tres cosas que más te gustan de estos nueve meses y guardarlo. El 24 de diciembre lo leemos juntos.'],
     ['Para mi Tiquita', 'Valentina, mi Tiquita: si algún día dudas de lo especial que eres, vuelve a leer esto.\n\nNo tienes que hacer nada extraordinario\npara merecer todo el cariño que te tengo.\nMe basta tu risa, tu forma de ser,\ny la calma bonita que aparece\ncuando compartimos un momento sencillo.\n\nGracias por estos nueve meses,\npor cada recuerdo y cada conversación,\npor dejarme conocerte un poquito más\ny por hacer que tantos días comunes\nse conviertan en mis favoritos.\n\nOjalá hoy puedas mirarte con la ternura\ncon la que yo te miro:\neres valiosa, eres suficiente,\ny mereces palabras bonitas\nincluso en los días en que te cueste creerlas.\n\nEste regalo no es una promesa enorme: es un abrazo escrito, para que lo guardes y lo leas cuando necesites acordarte de cuánto te amo.'],
     ['Un ramito para ti', 'No encontré flores que pudieran decirte todo lo que siento, así que hice este ramito pensando en ti.\n\nCada flor guarda algo que me regalas sin darte cuenta: una risa que me cambia el día, la paz de poder ser yo contigo, y esos momentos sencillos que terminan siendo mis favoritos.\n\nGracias por estos nueve meses, por dejarme conocer tu corazón y por hacer más bonito hasta un día cualquiera. No tienes que ser perfecta ni hacer nada especial para merecer que te quieran: me alegra que seas tú, así, exactamente tú.\n\nOjalá cuando mires estas flores recuerdes que hay alguien que se siente muy afortunado de caminar a tu lado. Te quiero muchísimo.'],
-    ['Nuestra canción', 'Escoge hoy una canción que describa nuestros 9 meses y mándamela. Yo escojo otra y las escuchamos juntos.'],
+    ['¿Cuánto me conoces?', 'Diez preguntas sobre mí. Cada vez que lo intentes salen en otro orden, así que puedes jugar las veces que quieras. Veamos qué tan bien me conoces.'],
     ['Cupón de película', 'Vale por elegir tú la película de hoy, sin quejas y con tu snack favorito.'],
     ['Gracias', 'Gracias por quedarte en los días buenos y también en los difíciles. Contigo hasta lo normal se siente especial.'],
     ['Tu foto favorita', 'Mándame la foto de nosotros que más te gusta y cuéntame por qué. Quiero saber qué ves tú.'],
@@ -261,7 +337,7 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     document.getElementById('veil').classList.remove('on');
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.getElementById('veil').classList.remove('on');
+    if (e.key === 'Escape') { document.getElementById('veil').classList.remove('on'); closeQuiz(); }
   });
 
   function buildGrid() {
@@ -351,6 +427,13 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
       t.textContent = MSGS[selected][0];
       x.textContent = MSGS[selected][1];
     }
+    var act = document.getElementById('pAction');
+    act.hidden = true;
+    if (selected !== null && ACTIONS[selected]) {
+      act.textContent = ACTIONS[selected].label;
+      act.onclick = ACTIONS[selected].run;
+      act.hidden = false;
+    }
     // Foto opcional: para el segundo regalo, reemplaza fotos/tiquita.jpg por la foto que quieras.
     // Las demás cajas usan fotos/dia-01.jpg ... fotos/dia-28.jpg.
     var foto = document.getElementById('pFoto');
@@ -420,6 +503,178 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
       openSecret('Secreto', 'Yo también. Y esta vez no vale discutir quién quiere más.');
     }
   });
+
+  // ---------- Quiz: ¿Cuánto me conoces? (caja 4, 30 de noviembre) ----------
+  // Cada pregunta: q = pregunta, a = respuesta correcta, w = opciones incorrectas.
+  // En cada intento cambian el orden de las preguntas y el de las opciones.
+  var QUESTIONS = [
+    { q: '¿Cómo me dices de cariño?', a: 'Mi rey', w: ['Bebé', 'Mi vida', 'Cielo'] },
+    { q: '¿Cuál es mi comida favorita?', a: 'La hamburguesa', w: ['La pizza', 'Las salchipapas', 'La bandeja paisa'] },
+    { q: '¿Cuáles son mi color y mi animal favoritos?', a: 'Amarillo y gatos', w: ['Azul y perros', 'Verde y caballos', 'Rojo y delfines'] },
+    { q: '¿Dónde nos conocimos?', a: 'En el colegio, en un trabajo en grupo', w: ['En una fiesta de un amigo', 'En la universidad', 'Por Instagram'] },
+    { q: '¿Cuál es mi película favorita?', a: 'Cars 2', w: ['Cars 3', 'Toy Story 3', 'Rápidos y Furiosos'] },
+    { q: '¿Qué es lo que más me da miedo o asco?', a: 'Las cucarachas', w: ['Las arañas', 'Las alturas', 'Los payasos'] },
+    { q: '¿Cuál es mi sueño?', a: 'Ser ingeniero de sistemas', w: ['Ser médico', 'Ser piloto', 'Ser chef'] },
+    { q: '¿Qué frase mía a veces te da rabia?', a: '«Me traen algo»', w: ['«Ya voy»', '«No tengo hambre»', '«Estoy bien»'] },
+    { q: '¿A dónde fuimos en nuestra primera cita?', a: 'Al cine', w: ['A comer hamburguesa', 'Al parque', 'A caminar por el centro comercial'] },
+    { q: '¿Dónde fue nuestro primer beso?', a: 'En el cine', w: ['En el parque', 'En el colegio', 'En la puerta de tu casa'] }
+  ];
+
+  // Imágenes de los premios: primero busca la copia local en fotos/, luego la dirección original.
+  var QIMG = {
+    emm: ['fotos/quiz-emm.jpg', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjqcGjTsemqh687bvAfLBjEboGrSviqyHOEwHcd91uPD25HooiQy4ahzw&s=10'],
+    casi: ['fotos/quiz-casi.jpg', 'https://i.pinimg.com/736x/9f/82/fb/9f82fb85144bd778d181d0903fc0c5fa.jpg'],
+    perfecto: ['fotos/quiz-perfecto.jpg', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdUQzx69zobqBpJtI8P6XZ8EPh8cx9go2WyajmxEMaC-Xb_EPokE1pUlg&s=10']
+  };
+
+  var POEM = 'Nueve meses y aún no termino de aprenderte,\ny tú todavía intentas aprenderme a mí.\nSi hoy fallaste en algo, fue porque me escondo\ndetrás de lo que no sé decir.\n\nPero escucha: tú me enseñaste que querer\nno es saberlo todo del otro,\nes querer saberlo todo, día tras día,\ncon la paciencia de quien sabe que vale la pena.\n\nGracias por quedarte a conocerme.\nYo me quedo a quererte.';
+
+  var qEl = {
+    veil: document.getElementById('qveil'), play: document.getElementById('qPlay'), res: document.getElementById('qRes'),
+    count: document.getElementById('qCount'), bar: document.getElementById('qBar'), title: document.getElementById('qTitle'),
+    opts: document.getElementById('qOpts'), score: document.getElementById('rScore'), rTitle: document.getElementById('rTitle'),
+    kiss: document.getElementById('rKiss'), img: document.getElementById('rImg'), msg: document.getElementById('rMsg'),
+    poem: document.getElementById('rPoem')
+  };
+  var run = null, quizReturn = null;
+
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  function loadImg(el, urls, alt) {
+    var i = 0;
+    el.hidden = true;
+    el.alt = alt || '';
+    el.referrerPolicy = 'no-referrer';
+    function next() {
+      if (i >= urls.length) { el.hidden = true; return; }
+      var u = urls[i++];
+      var probe = new Image();
+      probe.referrerPolicy = 'no-referrer';
+      probe.onload = function () { el.src = u; el.hidden = false; };
+      probe.onerror = next;
+      probe.src = u;
+    }
+    next();
+  }
+
+  function floatHearts(n) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cols = ['#c0344f', '#e9bd6f', '#f2a0b4', '#fbf3e4'];
+    for (var k = 0; k < n; k++) {
+      var h = document.createElement('i');
+      h.className = 'fh';
+      h.style.left = (Math.random() * 100) + 'vw';
+      var sz = 14 + Math.random() * 22;
+      h.style.width = sz + 'px'; h.style.height = sz + 'px';
+      h.style.setProperty('--t', (2.6 + Math.random() * 2.4).toFixed(2) + 's');
+      h.style.setProperty('--x', Math.round((Math.random() - 0.5) * 160) + 'px');
+      h.style.setProperty('--r', Math.round((Math.random() - 0.5) * 80) + 'deg');
+      h.style.animationDelay = (Math.random() * 1.2).toFixed(2) + 's';
+      h.innerHTML = '<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z" fill="' + cols[k % cols.length] + '"/></svg>';
+      document.body.appendChild(h);
+      (function (h) { setTimeout(function () { if (h.parentNode) h.parentNode.removeChild(h); }, 6500); })(h);
+    }
+  }
+
+  function startRun() {
+    run = {
+      i: 0, score: 0,
+      items: shuffle(QUESTIONS).map(function (it) {
+        return { q: it.q, opts: shuffle([{ t: it.a, ok: true }].concat(it.w.map(function (w) { return { t: w, ok: false }; }))) };
+      })
+    };
+    qEl.play.hidden = false;
+    qEl.res.hidden = true;
+    renderQ();
+  }
+
+  function renderQ() {
+    var item = run.items[run.i], total = run.items.length;
+    qEl.count.textContent = 'Pregunta ' + (run.i + 1) + ' de ' + total;
+    qEl.bar.style.width = (run.i / total * 100) + '%';
+    qEl.title.textContent = item.q;
+    qEl.opts.innerHTML = '';
+    qEl.opts.classList.remove('lock');
+    item.opts.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'q-opt';
+      b.textContent = o.t;
+      b.addEventListener('click', function () {
+        if (qEl.opts.classList.contains('lock')) return;
+        qEl.opts.classList.add('lock');
+        b.classList.add('pick');
+        if (o.ok) run.score++;
+        setTimeout(function () {
+          run.i++;
+          if (run.i >= total) showResult(); else { renderQ(); qEl.title.focus(); }
+        }, 450);
+      });
+      qEl.opts.appendChild(b);
+    });
+  }
+
+  function showResult() {
+    var s = run.score, total = run.items.length;
+    qEl.bar.style.width = '100%';
+    qEl.play.hidden = true;
+    qEl.res.hidden = false;
+    qEl.score.textContent = 'Acertaste ' + s + ' de ' + total;
+    qEl.kiss.hidden = true;
+    qEl.poem.hidden = true;
+    qEl.img.hidden = true;
+    if (s <= 4) {
+      qEl.rTitle.textContent = 'Tenemos que conocernos más';
+      qEl.msg.textContent = 'Voy a pedirle a Cars 2 que te dé clases particulares.\n\nPero sabes qué, amor: lo bonito es que nos queda toda la vida para seguir aprendiéndonos. Cada vez que lo intentas piensas en mí, y eso ya me enamora. Inténtalo otra vez, que yo no me canso de que me conozcas.';
+    } else if (s <= 7) {
+      qEl.rTitle.textContent = 'Emm… ¿cómo así?';
+      qEl.msg.textContent = '';
+      loadImg(qEl.img, QIMG.emm, 'Cara de sorpresa');
+      qEl.poem.textContent = POEM;
+      qEl.poem.hidden = false;
+    } else if (s <= 9) {
+      qEl.rTitle.textContent = '¡Wauu, amor!';
+      qEl.msg.textContent = 'Veo que me conoces casi en su totalidad.';
+      loadImg(qEl.img, QIMG.casi, 'Imagen de felicitación');
+      qEl.kiss.hidden = false;
+      floatHearts(22);
+    } else {
+      qEl.rTitle.textContent = '¡Waos, amor! Me conoces bien';
+      qEl.msg.textContent = 'Hoy te mereces un besote, mi amor.\nEspera que llegue.';
+      loadImg(qEl.img, QIMG.perfecto, 'Imagen de celebración');
+      floatHearts(46);
+    }
+    qEl.rTitle.focus();
+  }
+
+  function openQuiz() {
+    quizReturn = document.activeElement;
+    qEl.veil.classList.add('on');
+    startRun();
+    qEl.title.focus();
+  }
+  function closeQuiz() {
+    if (!qEl.veil.classList.contains('on')) return;
+    qEl.veil.classList.remove('on');
+    if (quizReturn && quizReturn.focus) quizReturn.focus();
+  }
+  document.getElementById('qClose').addEventListener('click', closeQuiz);
+  document.getElementById('rClose').addEventListener('click', closeQuiz);
+  document.getElementById('rAgain').addEventListener('click', function () { startRun(); qEl.title.focus(); });
+  qEl.veil.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(qEl.veil.querySelectorAll('button'), function (b) { return b.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === first || document.activeElement === qEl.title || document.activeElement === qEl.rTitle)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  var ACTIONS = { 3: { label: 'Jugar ahora', run: openQuiz } };
 
   renderCount();
   buildGrid();

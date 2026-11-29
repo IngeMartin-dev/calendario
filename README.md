@@ -26,3 +26,9 @@ Cada caja puede mostrar una foto en formato polaroid. Para el segundo regalo, po
 `dia-01.jpg`, `dia-03.jpg`, ... `dia-28.jpg` (el día 2 usa `tiquita.jpg`).
 
 Los días sin foto simplemente no muestran nada. Conviene reducirlas antes (unos 1200 px de ancho, menos de 400 KB cada una) para que carguen rápido.
+
+## Quiz de la caja 4
+
+La caja 4 (30 de noviembre) abre un quiz de 10 preguntas. Las preguntas y las opciones están en la lista `QUESTIONS` dentro de `index.html`, y cambian de orden en cada intento. El premio depende de los aciertos (0-4, 5-7, 8-9 y 10).
+
+Las imágenes de los premios son `fotos/quiz-emm.jpg` (5 a 7), `fotos/quiz-casi.jpg` (8 a 9) y `fotos/quiz-perfecto.jpg` (10 de 10).
