@@ -129,6 +129,42 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
 @keyframes rise{from{opacity:1}to{transform:translate(var(--x),-115vh) rotate(var(--r));opacity:.2}}
 @media (max-width:560px){.quiz{padding:22px 18px 24px}.q-poem{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.kiss,.mwah,.fh{animation:none}.q-opt,.q-bar i{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.q-title.c,.q-msg.c{text-align:center}
+.q-btns[hidden]{display:none}
+.cat-btn{align-self:center;border:0;background:none;padding:6px;border-radius:24px;cursor:pointer;width:min(100%,260px)}
+.cat-btn:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.cat{width:100%;height:auto;display:block;overflow:visible}
+.cat .tail{transform-box:fill-box;transform-origin:15% 90%;animation:wag 2.4s ease-in-out infinite}
+@keyframes wag{50%{transform:rotate(14deg)}}
+.cat .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.cat.purr{animation:purr .12s linear 8}
+@keyframes purr{25%{transform:translate(1.5px,-1px) rotate(-.6deg)}75%{transform:translate(-1.5px,1px) rotate(.6deg)}}
+.cat.purr .eye{animation:none;transform:scaleY(.12)}
+.bubble{position:relative;align-self:center;width:100%;min-height:84px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 18px;border-radius:18px;background:#fff;border:2px solid #e0c9b0;font:600 18px/1.4 var(--sans);color:var(--ink);margin-bottom:6px}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-10px;width:16px;height:16px;background:#fff;border-right:2px solid #e0c9b0;border-bottom:2px solid #e0c9b0;transform:translateX(-50%) rotate(45deg)}
+.bubble.rare{background:var(--wine);border-color:var(--wine);color:var(--cream);font-size:19px}
+.bubble.rare::after{background:var(--wine);border-color:var(--wine)}
+.bubble.pop{animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+.cat-hint{margin:0;text-align:center;font-size:14px;color:#6a3a48}
+.scratch{position:relative;width:min(100%,340px);aspect-ratio:17/10;align-self:center;border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(58,20,34,.3);background:#fff7e0}
+.prize{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:10px 14px}
+.prize svg{width:76px;height:76px}
+.prize .face{font-size:56px;line-height:1.15}
+.prize strong{font-family:var(--serif);font-size:26px;line-height:1.1;color:var(--ink)}
+.prize .sub{font-size:13px;font-weight:600;color:#6a3a48}
+#scCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .6s ease}
+#scCanvas.gone{opacity:0;pointer-events:none}
+.story-fig{margin:0;align-self:center;background:#fff;padding:12px 12px 16px;box-shadow:0 10px 28px rgba(58,20,34,.28);width:min(100%,380px);transform:rotate(var(--tilt,-1.6deg))}
+.story-fig[hidden],.story-end[hidden]{display:none}
+.story-fig.in{animation:storyIn .5s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes storyIn{from{opacity:0;transform:translateX(40px) rotate(calc(var(--tilt,-1.6deg) + 6deg))}to{opacity:1;transform:rotate(var(--tilt,-1.6deg))}}
+.story-fig .ph{height:min(52vh,430px);display:flex;align-items:center;justify-content:center;background:#f3e9d9}
+.story-fig img{max-width:100%;max-height:100%;display:block;object-fit:contain}
+.story-end{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:12px 0}
+.story-end-msg{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(24px,5vw,30px);line-height:1.25;color:var(--wine)}
+@media (prefers-reduced-motion:reduce){.cat .tail,.cat .eye,.cat.purr,.bubble.pop,.story-fig.in{animation:none}#scCanvas{transition:none}}
 @media (max-width:560px){
   .panel{padding:28px 22px}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 10px}
@@ -219,6 +255,83 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
   </div>
 </div>
 
+<div class="qveil" id="ctVeil" role="dialog" aria-modal="true" aria-labelledby="ctTitle">
+  <div class="quiz">
+    <div class="q-top">
+      <span class="q-count">Un gatito para ti</span>
+      <button type="button" class="q-x" id="ctClose" aria-label="Cerrar">&times;</button>
+    </div>
+    <h2 class="q-title c" id="ctTitle" tabindex="-1">Acaricia al gato</h2>
+    <div class="bubble" id="ctBubble" aria-live="polite"></div>
+    <button type="button" class="cat-btn" id="ctCat" aria-label="Acariciar al gato amarillo">
+      <svg class="cat" id="ctSvg" viewBox="0 0 240 230" aria-hidden="true">
+        <g class="tail"><path d="M178 168C230 160 236 108 206 96" fill="none" stroke="#f2b632" stroke-width="16" stroke-linecap="round"/></g>
+        <ellipse cx="120" cy="170" rx="64" ry="52" fill="#f2b632"/>
+        <ellipse cx="96" cy="212" rx="20" ry="11" fill="#f8cd62"/>
+        <ellipse cx="144" cy="212" rx="20" ry="11" fill="#f8cd62"/>
+        <path d="M70 160q8-10 16 0M154 160q8-10 16 0" stroke="#d9981e" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+        <path d="M76 70L74 26L108 52Z" fill="#f2b632"/>
+        <path d="M164 70L166 26L132 52Z" fill="#f2b632"/>
+        <path d="M82 62L82 38L100 54Z" fill="#f2a0b4"/>
+        <path d="M158 62L158 38L140 54Z" fill="#f2a0b4"/>
+        <circle cx="120" cy="96" r="52" fill="#f2b632"/>
+        <path d="M120 46v14M106 48l3 12M134 48l-3 12" stroke="#d9981e" stroke-width="5" stroke-linecap="round"/>
+        <ellipse class="eye" cx="98" cy="96" rx="6" ry="9" fill="#3a1422"/>
+        <ellipse class="eye" cx="142" cy="96" rx="6" ry="9" fill="#3a1422"/>
+        <circle cx="100" cy="92" r="2.2" fill="#fff"/>
+        <circle cx="144" cy="92" r="2.2" fill="#fff"/>
+        <ellipse cx="82" cy="116" rx="9" ry="5" fill="#f2a0b4" opacity=".6"/>
+        <ellipse cx="158" cy="116" rx="9" ry="5" fill="#f2a0b4" opacity=".6"/>
+        <path d="M114 112h12l-6 7z" fill="#c0344f"/>
+        <path d="M120 119v5M120 124q-8 8-16 2M120 124q8 8 16 2" stroke="#3a1422" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M70 108l-26-6M70 116l-28 4M170 108l26-6M170 116l28 4" stroke="#3a1422" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+      </svg>
+    </button>
+    <p class="cat-hint">Toca o desliza el dedo sobre el gato.</p>
+  </div>
+</div>
+
+<div class="qveil" id="scVeil" role="dialog" aria-modal="true" aria-labelledby="scTitle">
+  <div class="quiz">
+    <div class="q-top">
+      <span class="q-count">Rasca y gana</span>
+      <button type="button" class="q-x" id="scClose" aria-label="Cerrar">&times;</button>
+    </div>
+    <h2 class="q-title c" id="scTitle" tabindex="-1">Descubre tu premio</h2>
+    <div class="scratch">
+      <div class="prize" id="scPrize"></div>
+      <canvas id="scCanvas" width="680" height="400" role="img" aria-label="Tarjeta para rascar con el dedo"></canvas>
+    </div>
+    <p class="q-msg c" id="scMsg" aria-live="polite"></p>
+    <div class="q-btns"><button type="button" class="q-btn ghost" id="scReveal">Revelar premio</button></div>
+  </div>
+</div>
+
+<div class="qveil" id="stVeil" role="dialog" aria-modal="true" aria-labelledby="stTitle">
+  <div class="quiz">
+    <div class="q-top">
+      <span class="q-count" id="stCount"></span>
+      <button type="button" class="q-x" id="stClose" aria-label="Cerrar">&times;</button>
+    </div>
+    <h2 class="sr" id="stTitle" tabindex="-1">Nueve fotos, nueve meses</h2>
+    <div class="q-bar" aria-hidden="true"><i id="stBar"></i></div>
+    <figure class="story-fig" id="stFig"><div class="ph"><img id="stImg" alt=""></div></figure>
+    <div class="story-end" id="stEnd" hidden>
+      <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24"><path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z" fill="#c0344f"/></svg>
+      <h2 class="q-title c" id="stEndTitle" tabindex="-1">No sabes cuánto te he amado,</h2>
+      <p class="story-end-msg">te amo y te amaré, mi tikita preciosa.</p>
+    </div>
+    <div class="q-btns" id="stNav">
+      <button type="button" class="q-btn ghost" id="stPrev">Anterior</button>
+      <button type="button" class="q-btn" id="stNext">Siguiente</button>
+    </div>
+    <div class="q-btns" id="stEndBtns" hidden>
+      <button type="button" class="q-btn" id="stAgain">Ver las fotos otra vez</button>
+      <button type="button" class="q-btn ghost" id="stDone">Cerrar</button>
+    </div>
+  </div>
+</div>
+
 <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="sTag">
   <div class="secret">
     <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z" fill="#c0344f"/></svg>
@@ -241,9 +354,9 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     ['Para mi Tiquita', 'Valentina, mi Tiquita: si algún día dudas de lo especial que eres, vuelve a leer esto.\n\nNo tienes que hacer nada extraordinario\npara merecer todo el cariño que te tengo.\nMe basta tu risa, tu forma de ser,\ny la calma bonita que aparece\ncuando compartimos un momento sencillo.\n\nGracias por estos nueve meses,\npor cada recuerdo y cada conversación,\npor dejarme conocerte un poquito más\ny por hacer que tantos días comunes\nse conviertan en mis favoritos.\n\nOjalá hoy puedas mirarte con la ternura\ncon la que yo te miro:\neres valiosa, eres suficiente,\ny mereces palabras bonitas\nincluso en los días en que te cueste creerlas.\n\nEste regalo no es una promesa enorme: es un abrazo escrito, para que lo guardes y lo leas cuando necesites acordarte de cuánto te amo.'],
     ['Un ramito para ti', 'No encontré flores que pudieran decirte todo lo que siento, así que hice este ramito pensando en ti.\n\nCada flor guarda algo que me regalas sin darte cuenta: una risa que me cambia el día, la paz de poder ser yo contigo, y esos momentos sencillos que terminan siendo mis favoritos.\n\nGracias por estos nueve meses, por dejarme conocer tu corazón y por hacer más bonito hasta un día cualquiera. No tienes que ser perfecta ni hacer nada especial para merecer que te quieran: me alegra que seas tú, así, exactamente tú.\n\nOjalá cuando mires estas flores recuerdes que hay alguien que se siente muy afortunado de caminar a tu lado. Te quiero muchísimo.'],
     ['¿Cuánto me conoces?', 'Diez preguntas sobre mí. Cada vez que lo intentes salen en otro orden, así que puedes jugar las veces que quieras. Veamos qué tan bien me conoces.'],
-    ['Cupón de película', 'Vale por elegir tú la película de hoy, sin quejas y con tu snack favorito.'],
-    ['Gracias', 'Gracias por quedarte en los días buenos y también en los difíciles. Contigo hasta lo normal se siente especial.'],
-    ['Tu foto favorita', 'Mándame la foto de nosotros que más te gusta y cuéntame por qué. Quiero saber qué ves tú.'],
+    ['Un gatito para ti', 'Mis dos favoritos, juntos: el amarillo y los gatos. Acaríciale la cabecita y escucha lo que tiene para decirte.'],
+    ['Rasca y gana', 'Una tarjeta con un premio escondido. Rasca con el dedo y descubre qué te ganaste. Solo hay un intento, así que rasca con cariño.'],
+    ['Nueve fotos, nueve meses', 'Nueve fotos de lo que hemos vivido, en orden. Míralas despacito y llega hasta el final, que ahí te dejé algo.'],
     ['Cupón de desayuno', 'Vale por un desayuno preparado por mí. Tú eliges el menú, yo pongo el esfuerzo.'],
     ['Un deseo', 'Pide esta noche un deseo para nosotros. Yo pido el mío y algún día nos contamos si se cumplieron.'],
     ['Los detalles', 'Hoy fíjate en algo pequeño que hago por ti. Hay más de los que crees, y los hago con gusto.'],
@@ -337,7 +450,7 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     document.getElementById('veil').classList.remove('on');
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { document.getElementById('veil').classList.remove('on'); closeQuiz(); }
+    if (e.key === 'Escape') { document.getElementById('veil').classList.remove('on'); closeQuiz(); closeExtra(); }
   });
 
   function buildGrid() {
@@ -674,7 +787,240 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
-  var ACTIONS = { 3: { label: 'Jugar ahora', run: openQuiz } };
+  // ---------- Días 5, 6 y 7: gato amarillo, rasca y gana y fotos ----------
+  function trapTab(veil, e) {
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(veil.querySelectorAll('button'), function (b) { return b.offsetParent !== null && !b.disabled; });
+    if (!f.length) return;
+    var idx = f.indexOf(document.activeElement);
+    if (e.shiftKey && idx <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && idx === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  }
+  var xReturn = null;
+  function openModal(veil, focusEl) { xReturn = document.activeElement; veil.classList.add('on'); focusEl.focus(); }
+  function closeExtra() {
+    var any = false;
+    ['ctVeil', 'scVeil', 'stVeil'].forEach(function (id) {
+      var v = document.getElementById(id);
+      if (v.classList.contains('on')) { v.classList.remove('on'); any = true; }
+    });
+    if (any && xReturn && xReturn.focus) xReturn.focus();
+  }
+  ['ctVeil', 'scVeil', 'stVeil'].forEach(function (id) {
+    var v = document.getElementById(id);
+    v.addEventListener('keydown', function (e) { trapTab(v, e); });
+  });
+  ['ctClose', 'scClose', 'stClose', 'stDone'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', closeExtra);
+  });
+
+  // ----- Día 5: gato amarillo -----
+  var CAT_MSGS = [
+    'Eres lo mejor que me ha pasado.',
+    'Tu sonrisa me arregla cualquier día.',
+    'Gracias por quedarte conmigo.',
+    'Me encanta cómo eres, tal cual.',
+    'Contigo hasta lo simple se vuelve especial.',
+    'Hoy también pensé en ti. Como siempre.',
+    'Eres mi persona favorita en todo el mundo.',
+    'Cada día me gustas más.',
+    'Eres hermosa por fuera y todavía más por dentro.',
+    'Miau. En idioma gato eso significa «te quiero».',
+    'Prrr… dice el gato que tienes muy buen gusto: me escogiste a mí.',
+    'Mi parte favorita del día es hablar contigo.'
+  ];
+  var CAT_RARE = 'Te amo mi tikita, demasiado y por millones. Te quiero ver… 🥺🥺';
+  var ctEl = {
+    veil: document.getElementById('ctVeil'), title: document.getElementById('ctTitle'), bubble: document.getElementById('ctBubble'),
+    cat: document.getElementById('ctCat'), svg: document.getElementById('ctSvg')
+  };
+  var lastPet = 0, lastMsg = -1;
+  function petCat() {
+    var now = Date.now();
+    if (now - lastPet < 700) return;
+    lastPet = now;
+    var rare = Math.random() < 0.1, text;
+    if (rare) { text = CAT_RARE; }
+    else {
+      var i;
+      do { i = Math.floor(Math.random() * CAT_MSGS.length); } while (i === lastMsg);
+      lastMsg = i; text = CAT_MSGS[i];
+    }
+    ctEl.bubble.textContent = text;
+    ctEl.bubble.classList.toggle('rare', rare);
+    ctEl.bubble.classList.remove('pop'); void ctEl.bubble.offsetWidth; ctEl.bubble.classList.add('pop');
+    ctEl.svg.classList.remove('purr'); void ctEl.svg.getBoundingClientRect(); ctEl.svg.classList.add('purr');
+    floatHearts(rare ? 36 : 3);
+  }
+  ctEl.cat.addEventListener('click', petCat);
+  ctEl.cat.addEventListener('pointermove', petCat);
+  function openCat() {
+    ctEl.bubble.textContent = 'Miau. Acaricia al gato y mira qué te dice.';
+    ctEl.bubble.classList.remove('rare');
+    openModal(ctEl.veil, ctEl.title);
+  }
+
+  // ----- Día 6: rasca y gana -----
+  var PRIZES = [
+    { name: 'Flores', icon: 'flower' },
+    { name: 'Una ida al cine', icon: 'cine' },
+    { name: 'Ir a comer sushi', icon: 'sushi' },
+    { name: 'Tú ya sabes…', icon: 'face', sub: 'Premio sorpresa' },
+    { name: 'Unas hamburguesitas en RBD', icon: 'burger' },
+    { name: 'Un perro caliente', icon: 'hotdog' }
+  ];
+  var PICON = {
+    flower: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 36v22" stroke="#2f7a63" stroke-width="4" stroke-linecap="round"/><path d="M32 50c-8-2-12-6-12-12 8 0 12 4 12 12z" fill="#2f7a63"/><g fill="#c0344f"><circle cx="32" cy="14" r="9"/><circle cx="46" cy="24" r="9"/><circle cx="41" cy="40" r="9"/><circle cx="23" cy="40" r="9"/><circle cx="18" cy="24" r="9"/></g><circle cx="32" cy="29" r="8" fill="#e9bd6f"/></svg>',
+    cine: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 18h52v10a4 4 0 0 0 0 8v10H6V36a4 4 0 0 0 0-8z" fill="#c0344f"/><path d="M42 18v28" stroke="#fbf3e4" stroke-width="2" stroke-dasharray="3 3"/><path d="M24 24l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z" fill="#e9bd6f"/></svg>',
+    sushi: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#2b2b2b"/><circle cx="32" cy="34" r="16" fill="#fbf3e4"/><circle cx="32" cy="34" r="8" fill="#f2784b"/><circle cx="29" cy="31" r="2" fill="#fbd0b8"/></svg>',
+    burger: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 28c0-12 10-18 22-18s22 6 22 18z" fill="#d49a2c"/><circle cx="24" cy="20" r="1.6" fill="#fbf3e4"/><circle cx="34" cy="16" r="1.6" fill="#fbf3e4"/><circle cx="42" cy="22" r="1.6" fill="#fbf3e4"/><path d="M8 30h48l-4 4-4-4-4 4-4-4-4 4-4-4-4 4-4-4-4 4z" fill="#2f7a63"/><rect x="9" y="34" width="46" height="7" rx="3.5" fill="#6b3a24"/><path d="M10 44h44c0 8-8 10-22 10s-22-2-22-10z" fill="#d49a2c"/></svg>',
+    hotdog: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="26" width="52" height="20" rx="10" fill="#e0a64a"/><rect x="9" y="22" width="46" height="14" rx="7" fill="#b5483a"/><path d="M13 29l4-3 4 3 4-3 4 3 4-3 4 3 4-3 4 3" stroke="#e9bd6f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="6" y="34" width="52" height="12" rx="6" fill="#e0a64a"/></svg>'
+  };
+  var sc = {
+    veil: document.getElementById('scVeil'), title: document.getElementById('scTitle'), canvas: document.getElementById('scCanvas'),
+    prize: document.getElementById('scPrize'), msg: document.getElementById('scMsg'), reveal: document.getElementById('scReveal'),
+    ctx: null, W: 680, H: 400, drawing: false, moves: 0, done: false, lx: 0, ly: 0
+  };
+  sc.ctx = sc.canvas.getContext('2d');
+
+  function renderPrize(p) {
+    var d = PRIZES[p];
+    var ico = d.icon === 'face' ? '<div class="face" aria-hidden="true">😏😏</div>' : PICON[d.icon];
+    sc.prize.innerHTML = ico + '<strong>' + d.name + '</strong><span class="sub">' + (d.sub || 'Vale por este premio') + '</span>';
+  }
+  function paintCoat() {
+    var c = sc.ctx, W = sc.W, H = sc.H;
+    c.globalCompositeOperation = 'source-over';
+    var g = c.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#f6d98a'); g.addColorStop(0.35, '#d49a2c'); g.addColorStop(0.6, '#f3d27a'); g.addColorStop(1, '#b8801f');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.fillStyle = 'rgba(255,255,255,.35)';
+    for (var k = 0; k < 160; k++) { c.fillRect((k * 137) % W, (k * 71) % H, 3, 3); }
+    c.fillStyle = 'rgba(58,20,34,.6)';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.font = '700 54px "Nunito Sans", system-ui, sans-serif';
+    c.fillText('RASCA AQUÍ', W / 2, H / 2 - 12);
+    c.font = '600 26px "Nunito Sans", system-ui, sans-serif';
+    c.fillText('con el dedo', W / 2, H / 2 + 38);
+  }
+  function scratchedFraction() {
+    var d = sc.ctx.getImageData(0, 0, sc.W, sc.H).data, n = 0, t = 0;
+    for (var y = 0; y < sc.H; y += 16) { for (var x = 0; x < sc.W; x += 16) { t++; if (d[(y * sc.W + x) * 4 + 3] < 40) n++; } }
+    return n / t;
+  }
+  function pos(e) {
+    var r = sc.canvas.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * sc.W / r.width, y: (e.clientY - r.top) * sc.H / r.height };
+  }
+  function scratchTo(x, y) {
+    var c = sc.ctx;
+    c.globalCompositeOperation = 'destination-out';
+    c.lineWidth = 56; c.lineCap = 'round'; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(sc.lx, sc.ly); c.lineTo(x, y); c.stroke();
+    sc.lx = x; sc.ly = y;
+  }
+  function finishScratch() {
+    if (sc.done) return;
+    sc.done = true;
+    sc.canvas.classList.add('gone');
+    sc.reveal.hidden = true;
+    sc.msg.textContent = '¡Ganaste! Este es tu premio. Canjéalo cuando quieras.';
+    if (store.scratch) { store.scratch.done = true; save(); }
+    floatHearts(26);
+  }
+  sc.canvas.addEventListener('pointerdown', function (e) {
+    if (sc.done) return;
+    sc.drawing = true;
+    try { sc.canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    var p = pos(e); sc.lx = p.x; sc.ly = p.y;
+    scratchTo(p.x, p.y);
+  });
+  sc.canvas.addEventListener('pointermove', function (e) {
+    if (!sc.drawing || sc.done) return;
+    var p = pos(e); scratchTo(p.x, p.y);
+    sc.moves++;
+    if (sc.moves % 6 === 0 && scratchedFraction() > 0.5) finishScratch();
+  });
+  function endScratch() {
+    if (!sc.drawing) return;
+    sc.drawing = false;
+    if (!sc.done && scratchedFraction() > 0.5) finishScratch();
+  }
+  sc.canvas.addEventListener('pointerup', endScratch);
+  sc.canvas.addEventListener('pointercancel', endScratch);
+  sc.reveal.addEventListener('click', finishScratch);
+
+  function openScratch() {
+    if (!store.scratch || typeof store.scratch.p !== 'number') {
+      store.scratch = { p: Math.floor(Math.random() * PRIZES.length), done: false };
+      save();
+    }
+    renderPrize(store.scratch.p);
+    sc.done = !!store.scratch.done;
+    sc.moves = 0; sc.drawing = false;
+    if (sc.done) {
+      sc.canvas.classList.add('gone');
+      sc.reveal.hidden = true;
+      sc.msg.textContent = 'Ya rascaste tu tarjeta. Este es tu premio, canjéalo cuando quieras.';
+    } else {
+      sc.canvas.classList.remove('gone');
+      paintCoat();
+      sc.reveal.hidden = false;
+      sc.msg.textContent = 'Pasa el dedo por la tarjeta para descubrir tu premio. Solo hay un intento.';
+    }
+    openModal(sc.veil, sc.title);
+  }
+
+  // ----- Día 7: nueve fotos en orden cronológico -----
+  var STORY = ['fotos/dia-07-1.jpg', 'fotos/dia-07-2.jpg', 'fotos/dia-07-3.jpg', 'fotos/dia-07-4.jpg', 'fotos/dia-07-5.jpg', 'fotos/dia-07-6.jpg', 'fotos/dia-07-7.jpg', 'fotos/dia-07-8.jpg', 'fotos/dia-07-9.jpg'];
+  var stEl = {
+    veil: document.getElementById('stVeil'), title: document.getElementById('stTitle'), count: document.getElementById('stCount'),
+    bar: document.getElementById('stBar'), fig: document.getElementById('stFig'), img: document.getElementById('stImg'),
+    end: document.getElementById('stEnd'), endTitle: document.getElementById('stEndTitle'), nav: document.getElementById('stNav'),
+    endBtns: document.getElementById('stEndBtns'), prev: document.getElementById('stPrev'), next: document.getElementById('stNext')
+  };
+  var stI = 0;
+  function showStory() {
+    var n = STORY.length, finished = stI >= n;
+    stEl.fig.hidden = finished;
+    stEl.end.hidden = !finished;
+    stEl.nav.hidden = finished;
+    stEl.endBtns.hidden = !finished;
+    stEl.count.textContent = finished ? 'Para ti' : 'Foto ' + (stI + 1) + ' de ' + n;
+    stEl.bar.style.width = (Math.min(stI + 1, n) / n * 100) + '%';
+    if (!finished) {
+      stEl.fig.style.setProperty('--tilt', (stI % 2 ? 1.6 : -1.6) + 'deg');
+      stEl.fig.classList.remove('in'); void stEl.fig.offsetWidth; stEl.fig.classList.add('in');
+      stEl.img.src = STORY[stI];
+      stEl.img.alt = 'Foto ' + (stI + 1) + ' de ' + n + ' de nosotros';
+      if (STORY[stI + 1]) { var pre = new Image(); pre.src = STORY[stI + 1]; }
+      stEl.prev.disabled = stI === 0;
+      stEl.next.textContent = stI === n - 1 ? 'Terminar' : 'Siguiente';
+    } else {
+      floatHearts(40);
+      stEl.endTitle.focus();
+    }
+  }
+  stEl.next.addEventListener('click', function () { stI++; showStory(); });
+  stEl.prev.addEventListener('click', function () { if (stI > 0) { stI--; showStory(); } });
+  document.getElementById('stAgain').addEventListener('click', function () { stI = 0; showStory(); stEl.next.focus(); });
+  stEl.veil.addEventListener('keydown', function (e) {
+    if (stI >= STORY.length) return;
+    if (e.key === 'ArrowRight') { stI++; showStory(); }
+    else if (e.key === 'ArrowLeft' && stI > 0) { stI--; showStory(); }
+  });
+  function openStory() {
+    stI = 0;
+    showStory();
+    openModal(stEl.veil, stEl.title);
+  }
+
+  var ACTIONS = {
+    3: { label: 'Jugar ahora', run: openQuiz },
+    4: { label: 'Acariciar al gato', run: openCat },
+    5: { label: 'Rascar mi tarjeta', run: openScratch },
+    6: { label: 'Ver las fotos', run: openStory }
+  };
 
   renderCount();
   buildGrid();

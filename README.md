@@ -32,3 +32,9 @@ Los días sin foto simplemente no muestran nada. Conviene reducirlas antes (unos
 La caja 4 (30 de noviembre) abre un quiz de 10 preguntas. Las preguntas y las opciones están en la lista `QUESTIONS` dentro de `index.html`, y cambian de orden en cada intento. El premio depende de los aciertos (0-4, 5-7, 8-9 y 10).
 
 Las imágenes de los premios son `fotos/quiz-emm.jpg` (5 a 7), `fotos/quiz-casi.jpg` (8 a 9) y `fotos/quiz-perfecto.jpg` (10 de 10).
+
+## Cajas 5, 6 y 7
+
+- **Caja 5 (1 de diciembre):** un gato amarillo al que se acaricia. Cada caricia muestra un mensaje; hay un 10 % de probabilidad de que salga el mensaje especial. Los mensajes están en `CAT_MSGS` y `CAT_RARE` dentro de `index.html`.
+- **Caja 6 (2 de diciembre):** rasca y gana con 6 premios (lista `PRIZES`). El premio queda fijo en el navegador de ella después de abrir la tarjeta.
+- **Caja 7 (3 de diciembre):** nueve fotos en orden, `fotos/dia-07-1.jpg` a `fotos/dia-07-9.jpg`, y un mensaje al final.
