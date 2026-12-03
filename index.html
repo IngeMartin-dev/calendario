@@ -162,6 +162,8 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
 @keyframes storyIn{from{opacity:0;transform:translateX(40px) rotate(calc(var(--tilt,-1.6deg) + 6deg))}to{opacity:1;transform:rotate(var(--tilt,-1.6deg))}}
 .story-fig .ph{height:min(52vh,430px);display:flex;align-items:center;justify-content:center;background:#f3e9d9}
 .story-fig img{max-width:100%;max-height:100%;display:block;object-fit:contain}
+.story-cap{margin-top:12px;text-align:center;display:flex;flex-direction:column;gap:4px;font-family:var(--serif);font-style:italic;font-size:clamp(17px,4.2vw,20px);line-height:1.3;color:var(--ink)}
+.story-cap b{font:700 12px/1 var(--sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
 .story-end{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:12px 0}
 .story-end-msg{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(24px,5vw,30px);line-height:1.25;color:var(--wine)}
 @media (prefers-reduced-motion:reduce){.cat .tail,.cat .eye,.cat.purr,.bubble.pop,.story-fig.in{animation:none}#scCanvas{transition:none}}
@@ -315,7 +317,7 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     </div>
     <h2 class="sr" id="stTitle" tabindex="-1">Nueve fotos, nueve meses</h2>
     <div class="q-bar" aria-hidden="true"><i id="stBar"></i></div>
-    <figure class="story-fig" id="stFig"><div class="ph"><img id="stImg" alt=""></div></figure>
+    <figure class="story-fig" id="stFig"><div class="ph"><img id="stImg" alt=""></div><figcaption class="story-cap"><b id="stMes"></b><span id="stCap"></span></figcaption></figure>
     <div class="story-end" id="stEnd" hidden>
       <svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24"><path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z" fill="#c0344f"/></svg>
       <h2 class="q-title c" id="stEndTitle" tabindex="-1">No sabes cuánto te he amado,</h2>
@@ -973,7 +975,19 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
 
   // ----- Día 7: nueve fotos en orden cronológico -----
   var STORY = ['fotos/dia-07-1.jpg', 'fotos/dia-07-2.jpg', 'fotos/dia-07-3.jpg', 'fotos/dia-07-4.jpg', 'fotos/dia-07-5.jpg', 'fotos/dia-07-6.jpg', 'fotos/dia-07-7.jpg', 'fotos/dia-07-8.jpg', 'fotos/dia-07-9.jpg'];
+  var STORY_CAPS = [
+    'Ahí empezó todo, y yo todavía no sabía cuánto me ibas a cambiar.',
+    'Ya no podía disimular lo feliz que me hacías.',
+    'Contigo hasta el piso se siente como el mejor lugar.',
+    'Pasan los días y cada vez eres más mi lugar favorito.',
+    'Hasta haciendo el loco sé que tú me ves bonito.',
+    'Seis meses, y sigues siendo mi mejor plan.',
+    'Contigo cualquier rincón se vuelve nuestro.',
+    'Mi lugar seguro tiene tu abrazo.',
+    'Nueve meses, y todavía quiero mil más contigo, mi tikita.'
+  ];
   var stEl = {
+    mes: document.getElementById('stMes'), cap: document.getElementById('stCap'),
     veil: document.getElementById('stVeil'), title: document.getElementById('stTitle'), count: document.getElementById('stCount'),
     bar: document.getElementById('stBar'), fig: document.getElementById('stFig'), img: document.getElementById('stImg'),
     end: document.getElementById('stEnd'), endTitle: document.getElementById('stEndTitle'), nav: document.getElementById('stNav'),
@@ -992,6 +1006,8 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
       stEl.fig.style.setProperty('--tilt', (stI % 2 ? 1.6 : -1.6) + 'deg');
       stEl.fig.classList.remove('in'); void stEl.fig.offsetWidth; stEl.fig.classList.add('in');
       stEl.img.src = STORY[stI];
+      stEl.mes.textContent = 'Mes ' + (stI + 1);
+      stEl.cap.textContent = STORY_CAPS[stI];
       stEl.img.alt = 'Foto ' + (stI + 1) + ' de ' + n + ' de nosotros';
       if (STORY[stI + 1]) { var pre = new Image(); pre.src = STORY[stI + 1]; }
       stEl.prev.disabled = stI === 0;
