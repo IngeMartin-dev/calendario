@@ -176,6 +176,75 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
   .box.fresh svg.gift,.box.opening svg.gift,.flake,.panel.pop,.secret{animation:none}
   .box .lid{transition:none}
 }
+.jr{position:fixed;inset:0;z-index:25;display:none;overflow:hidden;color:var(--cream)}
+.jr.on{display:block}
+.jr-bg,.jr-night,.jr-field,.jr-sun,.jr-moon,.jr-table{position:absolute;pointer-events:none}
+.jr-bg{inset:0;background:linear-gradient(#7fc8ee,#cfe9f2 55%,#fbe7bd)}
+.jr-night{inset:0;opacity:0;transition:opacity 3s ease;background:radial-gradient(ellipse 80% 45% at 50% 105%,#6a2347 0%,transparent 70%),linear-gradient(#050820,#121344 55%,#2a1243)}
+.jr.night .jr-night{opacity:1}
+.jr-field{inset:0 0 35% 0;opacity:0;transition:opacity 3s ease .6s}
+.jr.night .jr-field{opacity:1}
+.jr-field i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;animation:tw 3.4s ease-in-out infinite;animation-delay:var(--d)}
+.jr-sun{top:12%;left:60%;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#fffbe0 0 30%,#ffd86e 55%,rgba(255,216,110,0) 72%);transition:transform 3s ease-in,opacity 2.4s ease}
+.jr.night .jr-sun{transform:translateY(70svh);opacity:0}
+.jr-moon{top:calc(max(12px,env(safe-area-inset-top)) + 54px);left:8%;width:44px;height:44px;border-radius:50%;box-shadow:inset -13px 4px 0 0 #f6ecd0;opacity:0;transform:rotate(-20deg);transition:opacity 2.4s ease 1s;filter:drop-shadow(0 0 10px rgba(246,236,208,.55))}
+.jr.night .jr-moon{opacity:.95}
+.jr-table{left:0;right:0;bottom:0;height:calc(env(safe-area-inset-bottom,0px) + 7svh);background:linear-gradient(#6b4226,#3d2414);box-shadow:0 -3px 14px rgba(0,0,0,.35)}
+.jr-x{position:absolute;z-index:4;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));min-width:44px;min-height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:var(--ink);font:700 26px var(--sans);cursor:pointer;transition:color 2s ease}
+.jr.night .jr-x{color:var(--cream)}
+.jr-x:focus-visible,.jr-fin:focus-visible,.jr-paper:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.jr-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;padding:calc(max(12px,env(safe-area-inset-top,0px)) + 46px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 7svh + 4px) max(16px,env(safe-area-inset-left,0px))}
+.jr-stars{position:relative;flex:none;width:min(100%,520px);height:min(23svh,190px)}
+.jr-star{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;opacity:0;transform:scale(0)}
+.jr-star svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 7px rgba(255,214,110,.9));animation:tw 3s ease-in-out infinite;animation-delay:calc(var(--i)*.37s)}
+.jr.night .jr-star:not(.gone){animation:starIn .9s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(1.2s + var(--i)*.17s)}
+.jr.night .jr-star.shoot:not(.gone){animation:shoot 1.25s ease-in forwards;animation-delay:0s}
+.jr-star.gone{visibility:hidden}
+@keyframes starIn{to{opacity:1;transform:scale(1)}}
+@keyframes shoot{0%{opacity:1;transform:scale(1)}18%{opacity:1;transform:scale(1.7)}100%{opacity:0;transform:translate(34vw,30svh) scale(.25)}}
+@keyframes tw{50%{opacity:.45}}
+.jr-mid{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:74px}
+.jr-hint{margin:0;text-align:center;font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(21px,5.2vw,26px);line-height:1.2;color:#fff8e6;opacity:0;transition:opacity 1.2s ease}
+.jr.ready .jr-hint{opacity:1}
+.jr-fin{min-height:44px;padding:0 22px;border-radius:999px;border:2px solid var(--accent);background:rgba(233,189,111,.14);color:#ffeab8;font:700 15px var(--sans);cursor:pointer;animation:glowp 2.4s ease-in-out infinite}
+.jr-fin[hidden]{display:none}
+@keyframes glowp{50%{box-shadow:0 0 18px rgba(233,189,111,.7)}}
+.jr-jar{position:relative;flex:none;width:clamp(190px,min(72vw,300px),calc((100svh - 330px)*.79));aspect-ratio:300/380}
+.jr.in .jr-jar{animation:jarIn 1.5s cubic-bezier(.2,.9,.3,1.08) backwards}
+@keyframes jarIn{from{opacity:0;transform:translateY(70px) scale(.82)}}
+.jr-jar>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.jr-glow{position:absolute;left:-18%;right:-18%;top:20%;bottom:-6%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.5),rgba(255,214,130,0) 68%);opacity:0;transition:opacity 3s ease;pointer-events:none}
+.jr.night .jr-glow{opacity:1}
+.jr-ff{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffeaa8;box-shadow:0 0 10px 4px rgba(255,222,130,.75);opacity:0;pointer-events:none}
+.jr.night .jr-ff{animation:ff 6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes ff{0%,100%{opacity:0;transform:translate(0,0)}25%{opacity:1}50%{opacity:.8;transform:translate(14px,-12px)}75%{opacity:1;transform:translate(-10px,6px)}}
+.jr-papers{position:absolute;inset:0}
+.jr-paper{position:absolute;width:22%;height:13.4%;margin:0;padding:0;border:0;border-radius:3px;background:var(--pc);color:#5a2a38;font-size:clamp(14px,3.6vw,19px);line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.35);transform:rotate(var(--r));transition:transform .2s ease,opacity .4s ease,filter .4s ease}
+.jr-paper::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(90,42,56,.14)}
+.jr-paper span{position:relative}
+.jr.ready .jr-paper:hover{transform:rotate(var(--r)) translateY(-5px) scale(1.07)}
+.jr-paper.read{opacity:.5;filter:saturate(.5)}
+.jr.in .jr-paper{animation:paperIn .9s cubic-bezier(.3,1.3,.5,1) backwards;animation-delay:calc(.45s + var(--i)*.09s)}
+@keyframes paperIn{from{opacity:0;transform:translateY(-150%) rotate(calc(var(--r) - 50deg))}}
+.jr.in .jr-paper.lift{animation:lift .65s ease forwards}
+@keyframes lift{to{opacity:0;transform:translateY(-90px) rotate(0deg) scale(1.5)}}
+.jr-card{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,6,26,.66)}
+.jr-card[hidden]{display:none}
+.jr-sheet{position:relative;width:min(100%,440px);max-height:calc(100svh - 32px);overflow-y:auto;border-radius:6px 6px 14px 14px;padding:30px 28px 24px;color:var(--ink);background:#fdf6e3 repeating-linear-gradient(transparent 0 33px,rgba(139,35,57,.07) 33px 34px);box-shadow:0 24px 70px rgba(0,0,0,.6);transform-origin:top center;display:flex;flex-direction:column;gap:6px}
+.jr-card.in .jr-sheet{animation:unfold .9s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) rotateX(-80deg) scale(.7)}}
+.jr-k{margin:0;font:700 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
+.jr-t{margin:0 0 10px;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(32px,8vw,42px);line-height:1.05}
+.jr-body p{margin:0 0 12px;font-family:var(--serif);font-size:clamp(19px,4.8vw,22px);line-height:1.5}
+.jr-card.in .jr-body p{animation:fadeUp .9s ease backwards;animation-delay:calc(.9s + var(--d)*.6s)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
+.jr-sign{margin:2px 0 8px;text-align:right;font-family:var(--serif);font-style:italic;font-weight:700;font-size:24px;color:var(--wine)}
+.jr-card.final .jr-sheet{color:var(--cream);background:linear-gradient(#1a1450,#3b1448);border:1px solid rgba(233,189,111,.5)}
+.jr-card.final .jr-k{color:var(--accent)}
+.jr-card.final .jr-sign{color:var(--accent)}
+.jr-sheet .q-btn{align-self:center;margin-top:6px}
+.jr-card.final .q-btn{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.jr *,.jr-night,.jr-sun,.jr-moon{animation:none!important;transition:none!important}.jr.night .jr-star:not(.gone){opacity:1;transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -334,6 +403,56 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
   </div>
 </div>
 
+<div class="jr" id="jrVeil" role="dialog" aria-modal="true" aria-labelledby="jrTitle">
+  <div class="jr-bg" aria-hidden="true"></div>
+  <div class="jr-sun" aria-hidden="true"></div>
+  <div class="jr-night" aria-hidden="true"></div>
+  <div class="jr-field" id="jrField" aria-hidden="true"></div>
+  <div class="jr-moon" aria-hidden="true"></div>
+  <div class="jr-table" aria-hidden="true"></div>
+  <h2 class="sr" id="jrTitle" tabindex="-1">Un frasco de papelitos y nueve estrellas</h2>
+  <button type="button" class="jr-x" id="jrClose" aria-label="Cerrar">&times;</button>
+  <div class="jr-stage">
+    <div class="jr-stars" id="jrStars" aria-hidden="true"></div>
+    <div class="jr-mid">
+      <p class="jr-hint" id="jrHint"></p>
+      <button type="button" class="jr-fin" id="jrFin" hidden>Una última cosa &hearts;</button>
+    </div>
+    <div class="jr-jar" id="jrJar">
+      <div class="jr-glow" aria-hidden="true"></div>
+      <svg viewBox="0 0 300 380" aria-hidden="true">
+        <defs>
+          <linearGradient id="jrg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".5" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity=".26"/></linearGradient>
+        </defs>
+        <ellipse cx="150" cy="368" rx="104" ry="9" fill="#000" opacity=".35"/>
+        <path d="M100 44H200V66C206 76 214 76 224 82C262 98 268 140 268 196V322C268 352 248 366 216 366H84C52 366 32 352 32 322V196C32 140 38 98 76 82C86 76 94 76 100 66Z" fill="url(#jrg)"/>
+      </svg>
+      <div class="jr-papers" id="jrPapers"></div>
+      <svg viewBox="0 0 300 380" aria-hidden="true">
+        <defs>
+          <linearGradient id="jrl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e4b45d"/><stop offset="1" stop-color="#a8742a"/></linearGradient>
+        </defs>
+        <path d="M100 44H200V66C206 76 214 76 224 82C262 98 268 140 268 196V322C268 352 248 366 216 366H84C52 366 32 352 32 322V196C32 140 38 98 76 82C86 76 94 76 100 66Z" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3.5"/>
+        <path d="M54 150C48 210 48 280 58 326" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-linecap="round"/>
+        <path d="M72 118C68 126 66 134 65 144" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+        <path d="M252 190C254 240 254 290 248 330" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="6" stroke-linecap="round"/>
+        <rect x="86" y="14" width="128" height="34" rx="9" fill="url(#jrl)"/>
+        <path d="M100 18V44M112 18V44M124 18V44M136 18V44M164 18V44M176 18V44M188 18V44M200 18V44" stroke="#7a5018" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M150 40l-2.6-2.4C143 33.6 140.5 31.4 140.5 28.6 140.5 26.4 142.2 24.8 144.3 24.8c1.3 0 2.5.6 3.2 1.6.8-1 2-1.6 3.3-1.6 2.1 0 3.8 1.6 3.8 3.8 0 2.8-2.5 5-6.9 9z" fill="#8b2339" transform="translate(2 -6)"/>
+      </svg>
+    </div>
+  </div>
+  <div class="jr-card" id="jrCard" hidden>
+    <div class="jr-sheet">
+      <p class="jr-k" id="jrK"></p>
+      <h2 class="jr-t" id="jrT" tabindex="-1"></h2>
+      <div class="jr-body" id="jrBody"></div>
+      <p class="jr-sign" id="jrSign" hidden></p>
+      <button type="button" class="q-btn" id="jrCardClose">Guardar el papelito</button>
+    </div>
+  </div>
+</div>
+
 <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="sTag">
   <div class="secret">
     <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z" fill="#c0344f"/></svg>
@@ -359,7 +478,7 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     ['Un gatito para ti', 'Mis dos favoritos, juntos: el amarillo y los gatos. Acaríciale la cabecita y escucha lo que tiene para decirte.'],
     ['Rasca y gana', 'Una tarjeta con un premio escondido. Rasca con el dedo y descubre qué te ganaste. Solo hay un intento, así que rasca con cariño.'],
     ['Nueve fotos, nueve meses', 'Nueve fotos de lo que hemos vivido, en orden. Míralas despacito y llega hasta el final, que ahí te dejé algo.'],
-    ['Cupón de desayuno', 'Vale por un desayuno preparado por mí. Tú eliges el menú, yo pongo el esfuerzo.'],
+    ['Un frasco de papelitos', 'Un frasco lleno de papelitos para abrir cuando los necesites, y nueve estrellas cuidando el cielo. Hay uno para cada momento.'],
     ['Un deseo', 'Pide esta noche un deseo para nosotros. Yo pido el mío y algún día nos contamos si se cumplieron.'],
     ['Los detalles', 'Hoy fíjate en algo pequeño que hago por ti. Hay más de los que crees, y los hago con gusto.'],
     ['Cupón de masaje', 'Vale por quince minutos de masaje. Canjeable cuando el día te haya pesado.'],
@@ -406,7 +525,11 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
   }
   // La caja 3 (29 de noviembre) se habilita al empezar ese día: 00:00 en Bogotá.
   // El índice del día usa la fecha de Colombia, incluso si la página se abre desde otra zona.
-  function isUnlocked(i) { return unlockAll || todayIndex() >= i; }
+  // LIBERADAS: último día que ya está terminado y autorizado (0 = día 1, 6 = día 7).
+  // Una caja se abre solo si su fecha ya llegó (00:00 Bogotá) Y está liberada.
+  // Para liberar el día siguiente, se sube este número y se hace push.
+  var LIBERADAS = 6;
+  function isUnlocked(i) { return unlockAll || (i <= LIBERADAS && todayIndex() >= i); }
   function longDate(i) { var d = new Date(2026, 10, 27 + i); return d.getDate() + ' de ' + MONTHS_LONG[d.getMonth()]; }
   function shortDate(i) { var d = new Date(2026, 10, 27 + i); return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
 
@@ -493,7 +616,7 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
       if (b.classList.contains('opening')) cls += ' opening';
       b.className = cls;
       b.disabled = !un;
-      b.setAttribute('aria-label', un ? 'Caja ' + (i + 1) + ', ' + shortDate(i) + (op ? ', abierta' : ', abrir') : 'Caja ' + (i + 1) + ', se abre el ' + shortDate(i));
+      b.setAttribute('aria-label', un ? 'Caja ' + (i + 1) + ', ' + shortDate(i) + (op ? ', abierta' : ', abrir') : (todayIndex() >= i ? 'Caja ' + (i + 1) + ', todavía no está lista' : 'Caja ' + (i + 1) + ', se abre el ' + shortDate(i)));
     });
   }
 
@@ -515,6 +638,7 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
   function pick(i) {
     if (!isUnlocked(i)) return;
     var b = boxes[i];
+    if (i === 7) { store.opened[i] = true; store.last = i; selected = i; save(); refresh(); renderPanel(false); openJar(); return; }
     if (store.opened[i]) { selected = i; store.last = i; save(); refresh(); renderPanel(true); return; }
     b.classList.add('opening');
     burst(b.parentNode);
@@ -535,7 +659,7 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
         x.textContent = 'Tu primera caja se abre el 27 de noviembre. Ya casi.';
       } else {
         t.textContent = 'Toca una caja que brille';
-        x.textContent = 'Cada día se abre una nueva. La de hoy ya te está esperando.';
+        x.textContent = todayIndex() > LIBERADAS ? 'Cada día se abre una nueva. La de hoy llega en un ratito.' : 'Cada día se abre una nueva. La de hoy ya te está esperando.';
       }
     } else {
       meta.textContent = 'Día ' + (selected + 1) + ' · ' + longDate(selected);
@@ -1031,11 +1155,228 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     openModal(stEl.veil, stEl.title);
   }
 
+  // ----- Día 8: frasco de papelitos y nueve estrellas -----
+  var JAR_PAPERS = [
+    { ico: '🌧️', when: 'estés triste', c: '#f9d5d3', x: 12, y: 79, r: -8, text: [
+      'Ven, siéntate aquí conmigo un ratico.',
+      'No tienes que explicarme nada ni fingir que estás bien. Si quieres llorar, llora; yo me quedo a tu lado todo el tiempo que haga falta.',
+      'Tu tristeza no me estorba, nunca. Si pudiera, me la pasaría a mí para que tú descansaras un poquito.',
+      'Esto también va a pasar, mi tikita. Y mientras pasa, aquí tienes mi abrazo, mi mano y todo mi cariño.'] },
+    { ico: '☁️', when: 'tengas un mal día', c: '#fbe7b0', x: 39, y: 81, r: 5, text: [
+      'Sé que hoy el día se te hizo pesado, aunque todavía no me hayas contado por qué.',
+      'Respira hondo y acuérdate de algo: un mal día no te hace débil, ni menos capaz, ni menos valiosa. Solo te hace humana.',
+      'Mañana sale el sol otra vez, y yo voy a estar ahí para celebrarte lo bueno y cargar contigo lo malo.',
+      'Hoy no tienes que poder con todo. Para eso estoy yo.'] },
+    { ico: '🌙', when: 'no puedas dormir', c: '#cfe3f5', x: 65, y: 78, r: 12, text: [
+      'Si estás leyendo esto de madrugada, déjame ayudarte a apagar los pensamientos por un momento.',
+      'Imagina que estoy a tu lado, con tu mano entre las mías, diciéndote bajito que todo está bien. Lo que te preocupa a esta hora se ve más grande de lo que de verdad es.',
+      'Mañana, con luz, lo resolvemos juntos.',
+      'Cierra los ojos, mi tikita. Yo también estoy pensando en ti, así que no estás sola en la noche. Que sueñes bonito.'] },
+    { ico: '💌', when: 'me extrañes', c: '#e3d4f2', x: 20, y: 63, r: 9, text: [
+      'Yo también te extraño, seguro que más de lo que imaginas.',
+      'Hay días en que el tiempo o las ocupaciones nos separan, pero nada de eso cambia lo que siento por ti. Cada vez que pienso en ti me quedo sonriendo solo, como un tonto.',
+      'Cierra los ojos y siente que te abrazo fuerte, de esos abrazos largos que no quieren soltar.',
+      'Pronto nos vemos, y ese abrazo va a ser enorme.'] },
+    { ico: '✨', when: 'dudes de lo bonita que eres', c: '#d4ecd2', x: 46, y: 65, r: -10, text: [
+      'Escúchame bien, porque lo voy a decir despacio: eres preciosa.',
+      'No lo digo por quedar bien ni por costumbre. Lo veo en tu sonrisa, en tu risa, en la forma en que cuidas a la gente que quieres, y más que todo en tu corazón, que es lo más bonito que tienes.',
+      'Si algún día el espejo, o alguien más, te hace dudar, acuérdate de que hay una persona que te mira y se siente el hombre más afortunado del mundo.',
+      'Nunca dudes de eso, mi tikita preciosa.'] },
+    { ico: '🍃', when: 'sientas que no puedes más', c: '#fdd9b5', x: 67, y: 60, r: -15, text: [
+      'Estás cansada, y lo entiendo. Has llegado hasta aquí con mucho más esfuerzo del que la gente ve.',
+      'Estoy orgulloso de ti, de verdad. Por cada vez que te levantaste sin ganas, por cada cosa que hiciste aunque tuvieras miedo.',
+      'Descansar no es rendirse. Tómate tu tiempo, que yo te espero con todo el cariño del mundo.',
+      'Y si hace falta, me siento contigo en silencio hasta que recuperes las fuerzas.'] },
+    { ico: '🔥', when: 'te dé rabia conmigo', c: '#f6c6d8', x: 27, y: 48, r: 7, text: [
+      'Seguro dije o hice algo que te molestó. Y si fue la frase de siempre, ya sé cuál es.',
+      'Perdóname por las veces que te hago enojar. Nunca es a propósito, y lo que menos quiero es verte molesta por mi culpa.',
+      'Respira, cuéntame qué fue lo que te dolió, y lo hablamos con calma. Prometo escucharte de verdad.',
+      'Y sí, prometo traerte algo rico para que se te pase. Te quiero incluso con esa carita de rabia.'] },
+    { ico: '☀️', when: 'estés feliz', c: '#fff2bf', x: 53, y: 46, r: -6, text: [
+      '¡Mírate! Si estás leyendo esto con una sonrisa, quiero ser el primero en decirte que me encanta verte así.',
+      'Tu felicidad es mi cosa favorita en el mundo. Guárdala, repítela y contágiamela.',
+      'Gracias por dejarme ser parte de tus días buenos, y también de los difíciles.',
+      'Que esta alegría te dure mucho, y que yo esté en cada una de las que vengan.'] },
+    { ico: '❤️', when: 'quieras saber cuánto te quiero', c: '#f7b9c0', x: 39, y: 32, r: 3, text: [
+      'Si pudiera medirlo te enseñaría un número, pero lo que siento por ti no cabe en ninguno.',
+      'Te quiero desde aquel trabajo en grupo en el colegio, desde el primer beso en el cine, desde todos los días en que me hiciste mejor persona sin darte cuenta. Y cada día te quiero un poquito más que el anterior.',
+      'Nueve meses, y siento que apenas estamos empezando.',
+      'Gracias por ser mi novia, mi compañera y mi lugar favorito. Te amo, mi tikita.'] }
+  ];
+  var JAR_END = { k: 'Las nueve estrellas', t: 'Ya no queda ninguna', sign: '— Tu rey', text: [
+    'Mira el cielo: ya no queda ninguna estrella. ¿Sabes adónde se fueron?',
+    'Se fueron a avisarle al universo que tengo a la niña más linda, más buena y más valiente del mundo.',
+    'Nueve estrellas, una por cada mes que llevamos juntos. Y todavía faltan millones por contar.',
+    'Cada vez que te sientas sola, mira el cielo de noche y acuérdate: hay alguien al otro lado que te piensa, te cuida y te ama con todo su corazón.',
+    'Gracias por estos nueve meses, mi tikita preciosa. Te amo, y quiero muchos, muchos más contigo.'] };
+  var STAR_ORDER = [4, 2, 6, 0, 8, 3, 5, 1, 7];
+  store.jar = store.jar || { read: {}, fin: false };
+  store.jar.read = store.jar.read || {};
+  var jg = function (id) { return document.getElementById(id); };
+  var jr = {
+    veil: jg('jrVeil'), title: jg('jrTitle'), stars: jg('jrStars'), field: jg('jrField'), jar: jg('jrJar'), papers: jg('jrPapers'),
+    hint: jg('jrHint'), fin: jg('jrFin'), card: jg('jrCard'), k: jg('jrK'), t: jg('jrT'), body: jg('jrBody'), sign: jg('jrSign'),
+    cardClose: jg('jrCardClose'), close: jg('jrClose'), starEls: [], paperEls: []
+  };
+  var jrReady = false, jrTimers = [], jrCur = -1;
+  function calm() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function jt(fn, ms) { jrTimers.push(setTimeout(fn, ms)); }
+  function jarRead() { var n = 0; for (var k in store.jar.read) if (store.jar.read[k]) n++; return n; }
+
+  (function buildJar() {
+    var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3 6.9 7.5.7-5.7 5 1.7 7.4L12 17.9 5.5 21.8l1.7-7.4-5.7-5 7.5-.7z" fill="#ffe08a" stroke="#fff3c4" stroke-width=".8" stroke-linejoin="round"/></svg>';
+    for (var i = 0; i < 9; i++) {
+      var s = document.createElement('span');
+      s.className = 'jr-star';
+      s.style.left = (9 + i * 10.5) + '%';
+      s.style.top = (78 - 58 * Math.sin(Math.PI * i / 8)) + '%';
+      s.style.setProperty('--i', i);
+      s.innerHTML = STAR;
+      jr.stars.appendChild(s); jr.starEls.push(s);
+    }
+    for (var f = 0; f < 70; f++) {
+      var d = document.createElement('i');
+      d.style.left = (Math.random() * 100).toFixed(1) + '%';
+      d.style.top = (Math.random() * 100).toFixed(1) + '%';
+      d.style.setProperty('--s', (1 + Math.random() * 2).toFixed(1) + 'px');
+      d.style.setProperty('--d', (Math.random() * 3.4).toFixed(2) + 's');
+      jr.field.appendChild(d);
+    }
+    for (var w = 0; w < 6; w++) {
+      var ff = document.createElement('i');
+      ff.className = 'jr-ff';
+      ff.style.left = (26 + Math.random() * 48).toFixed(1) + '%';
+      ff.style.top = (22 + Math.random() * 20).toFixed(1) + '%';
+      ff.style.setProperty('--d', (Math.random() * 5).toFixed(2) + 's');
+      jr.jar.appendChild(ff);
+    }
+    JAR_PAPERS.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'jr-paper';
+      b.style.left = p.x + '%'; b.style.top = p.y + '%';
+      b.style.setProperty('--pc', p.c); b.style.setProperty('--r', p.r + 'deg'); b.style.setProperty('--i', i);
+      b.setAttribute('aria-label', 'Papelito: ábreme cuando ' + p.when);
+      b.innerHTML = '<span aria-hidden="true">' + p.ico + '</span>';
+      b.addEventListener('click', function () { onPaper(i); });
+      b.addEventListener('pointerenter', function () { if (jrReady) updateHint(p.when); });
+      b.addEventListener('focus', function () { if (jrReady) updateHint(p.when); });
+      b.addEventListener('pointerleave', function () { updateHint(); });
+      jr.papers.appendChild(b); jr.paperEls.push(b);
+    });
+  })();
+
+  function updateHint(when) {
+    var n = jarRead();
+    jr.hint.textContent = when ? 'Ábreme cuando… ' + when
+      : n >= 9 ? 'Ya no quedan estrellas en el cielo.'
+      : n === 0 ? 'Toca un papelito'
+      : 'Te quedan ' + (9 - n) + (9 - n === 1 ? ' papelito' : ' papelitos');
+  }
+  function syncJar() {
+    var n = jarRead();
+    jr.starEls.forEach(function (s) { s.className = 'jr-star'; });
+    for (var k = 0; k < n; k++) jr.starEls[STAR_ORDER[k]].classList.add('gone');
+    jr.paperEls.forEach(function (p, i) { p.classList.remove('lift'); p.classList.toggle('read', !!store.jar.read[i]); });
+    jr.fin.hidden = n < 9;
+    updateHint();
+  }
+  function clearJarTimers() { jrTimers.forEach(clearTimeout); jrTimers = []; }
+
+  function openJar() {
+    clearJarTimers();
+    xReturn = document.activeElement;
+    jrReady = false;
+    jr.veil.classList.remove('night', 'ready', 'in');
+    jr.card.hidden = true;
+    syncJar();
+    jr.veil.classList.add('on');
+    void jr.veil.offsetWidth;
+    jr.veil.classList.add('in');
+    var again = jarRead() > 0, q = calm();
+    jt(function () { jr.veil.classList.add('night'); }, q ? 30 : again ? 700 : 1900);
+    jt(function () { jr.veil.classList.add('ready'); jrReady = true; }, q ? 80 : again ? 1800 : 4000);
+    jr.title.focus();
+  }
+  function closeJar() {
+    if (!jr.veil.classList.contains('on')) return;
+    clearJarTimers();
+    jr.veil.classList.remove('on', 'in', 'night', 'ready');
+    jr.card.hidden = true;
+    if (xReturn && document.contains(xReturn) && xReturn.focus) xReturn.focus();
+  }
+  function shootStar(n) {
+    var s = jr.starEls[STAR_ORDER[n]];
+    if (!s) return;
+    s.classList.add('shoot');
+    jt(function () { s.classList.remove('shoot'); s.classList.add('gone'); }, calm() ? 0 : 1300);
+  }
+  function fillCard(k, t, paras, sign) {
+    jr.k.textContent = k; jr.t.textContent = t;
+    jr.body.textContent = '';
+    paras.forEach(function (txt, i) {
+      var p = document.createElement('p'); p.textContent = txt; p.style.setProperty('--d', i); jr.body.appendChild(p);
+    });
+    jr.sign.hidden = !sign; jr.sign.textContent = sign || '';
+    jr.card.classList.toggle('final', !!sign);
+    jr.card.hidden = false;
+    jr.card.classList.remove('in'); void jr.card.offsetWidth; jr.card.classList.add('in');
+    jr.card.querySelector('.jr-sheet').scrollTop = 0;
+    jr.t.focus();
+  }
+  function onPaper(i) {
+    if (!jrReady) return;
+    jrReady = false; jrCur = i;
+    var el = jr.paperEls[i];
+    if (!store.jar.read[i]) {
+      store.jar.read[i] = true; save();
+      shootStar(jarRead() - 1);
+    }
+    if (calm()) { el.classList.add('read'); showPaper(i); return; }
+    el.classList.add('lift');
+    jt(function () { el.classList.remove('lift'); el.classList.add('read'); showPaper(i); }, 650);
+  }
+  function showPaper(i) {
+    var d = JAR_PAPERS[i];
+    fillCard('Ábreme cuando…', d.when, d.text, null);
+    updateHint();
+  }
+  function showFinal() {
+    jrReady = false;
+    store.jar.fin = true; save();
+    fillCard(JAR_END.k, JAR_END.t, JAR_END.text, JAR_END.sign);
+    floatHearts(40);
+  }
+  function closeCard() {
+    if (jr.card.hidden) return;
+    var wasFinal = jr.card.classList.contains('final');
+    jr.card.hidden = true;
+    jrReady = true;
+    jr.fin.hidden = jarRead() < 9;
+    updateHint();
+    if (!wasFinal && jarRead() >= 9 && !store.jar.fin) {
+      jrReady = false;
+      jt(showFinal, calm() ? 0 : 900);
+    } else if (wasFinal) {
+      jr.fin.focus();
+    } else if (jr.paperEls[jrCur]) {
+      jr.paperEls[jrCur].focus();
+    }
+  }
+  jr.close.addEventListener('click', closeJar);
+  jr.cardClose.addEventListener('click', closeCard);
+  jr.fin.addEventListener('click', function () { if (jrReady) showFinal(); });
+  jr.veil.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.stopPropagation(); if (!jr.card.hidden) closeCard(); else closeJar(); return; }
+    trapTab(jr.card.hidden ? jr.veil : jr.card, e);
+  });
+
   var ACTIONS = {
     3: { label: 'Jugar ahora', run: openQuiz },
     4: { label: 'Acariciar al gato', run: openCat },
     5: { label: 'Rascar mi tarjeta', run: openScratch },
-    6: { label: 'Ver las fotos', run: openStory }
+    6: { label: 'Ver las fotos', run: openStory },
+    7: { label: 'Abrir el frasco', run: openJar }
   };
 
   renderCount();

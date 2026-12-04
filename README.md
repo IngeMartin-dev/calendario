@@ -38,3 +38,11 @@ Las imágenes de los premios son `fotos/quiz-emm.jpg` (5 a 7), `fotos/quiz-casi.
 - **Caja 5 (1 de diciembre):** un gato amarillo al que se acaricia. Cada caricia muestra un mensaje; hay un 10 % de probabilidad de que salga el mensaje especial. Los mensajes están en `CAT_MSGS` y `CAT_RARE` dentro de `index.html`.
 - **Caja 6 (2 de diciembre):** rasca y gana con 6 premios (lista `PRIZES`). El premio queda fijo en el navegador de ella después de abrir la tarjeta.
 - **Caja 7 (3 de diciembre):** nueve fotos en orden, `fotos/dia-07-1.jpg` a `fotos/dia-07-9.jpg`, y un mensaje al final.
+
+## Liberar cajas a mano
+
+Cada caja se abre solo si ya llegó su fecha (00:00, hora de Bogotá) y además está liberada. La variable `LIBERADAS` en `index.html` guarda el último día autorizado: `6` significa que hasta el día 7 está listo. Para liberar el siguiente día se sube ese número en 1 y se hace push; ella lo ve al recargar la página. `?todos=1` sigue abriéndolo todo para probar.
+
+## Caja 8: frasco de papelitos
+
+Nueve papelitos "Ábreme cuando…" dentro de un frasco, con el atardecer que se vuelve noche y nueve estrellas que se van apagando al leer cada papelito. Los textos están en `JAR_PAPERS` y `JAR_END` dentro de `index.html`.
