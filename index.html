@@ -245,6 +245,28 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
 .jr-sheet .q-btn{align-self:center;margin-top:6px}
 .jr-card.final .q-btn{background:var(--accent);border-color:var(--accent);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.jr *,.jr-night,.jr-sun,.jr-moon{animation:none!important;transition:none!important}.jr.night .jr-star:not(.gone){opacity:1;transform:scale(1)}}
+.rt-sub{margin:-8px 0 0;font-size:15px;line-height:1.4;color:#6a3a48}
+.rt-h{margin:0;font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+.rt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rt-chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid #e0c9b0;background:#fff;color:var(--ink);font:600 15px/1.2 var(--sans);cursor:pointer;transition:border-color .15s ease,transform .15s ease}
+.rt-chip:hover:not(:disabled){border-color:var(--wine);transform:translateY(-1px)}
+.rt-chip:disabled{opacity:.4;cursor:default}
+.rt-chip:focus-visible,.rt-b:focus-visible,.rt-in:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+.rt-add{display:flex;gap:8px}
+.rt-in{flex:1;min-width:0;min-height:48px;padding:0 14px;border:2px solid #e0c9b0;border-radius:14px;background:#fff;color:var(--ink);font:600 16px var(--sans)}
+.rt-add .q-btn{flex:none;padding:0 18px}
+.rt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rt-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:4px 4px 4px 10px;background:#fff;border:2px solid #e0c9b0;border-radius:14px}
+.rt-n{width:28px;height:28px;border-radius:50%;background:var(--wine);color:var(--cream);display:flex;align-items:center;justify-content:center;font:700 14px var(--sans)}
+.rt-t{min-width:0;overflow-wrap:anywhere;font:600 16px/1.3 var(--sans)}
+.rt-ctl{display:flex}
+.rt-b{min-width:44px;min-height:44px;border:0;border-radius:12px;background:none;color:var(--ink);font:700 19px var(--sans);cursor:pointer}
+.rt-b:hover:not(:disabled){background:#f3e9d9}
+.rt-b:disabled{opacity:.25;cursor:default}
+.rt-empty{margin:0;padding:14px;text-align:center;font-size:15px;color:#6a3a48;border:2px dashed #e0c9b0;border-radius:14px}
+.rt-msg{margin:0;text-align:center;font-weight:700;font-size:15px;color:var(--wine);min-height:1.3em}
+.rt-send{align-self:center}
+.rt-send:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -453,6 +475,28 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
   </div>
 </div>
 
+<div class="qveil" id="rtVeil" role="dialog" aria-modal="true" aria-labelledby="rtTitle">
+  <div class="quiz">
+    <div class="q-top">
+      <span class="q-count" id="rtCount"></span>
+      <button type="button" class="q-x" id="rtClose" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="q-bar" aria-hidden="true"><i id="rtBar"></i></div>
+    <h2 class="q-title" id="rtTitle" tabindex="-1">Nuestra ruta de planes</h2>
+    <p class="rt-sub">Elige nueve planes y ordénalos como quieras. Puedes usar los de abajo o escribir los tuyos.</p>
+    <p class="rt-h">Planes para elegir</p>
+    <div class="rt-chips" id="rtChips"></div>
+    <form class="rt-add" id="rtForm">
+      <input class="rt-in" id="rtIn" type="text" maxlength="50" autocomplete="off" placeholder="Escribe tu propio plan" aria-label="Escribe tu propio plan">
+      <button type="submit" class="q-btn ghost" id="rtAdd">Agregar</button>
+    </form>
+    <p class="rt-h">Tu ruta</p>
+    <ol class="rt-list" id="rtList"></ol>
+    <p class="rt-msg" id="rtMsg" role="status" aria-live="polite"></p>
+    <button type="button" class="q-btn rt-send" id="rtSend" disabled>Enviar nuestra ruta</button>
+  </div>
+</div>
+
 <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="sTag">
   <div class="secret">
     <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z" fill="#c0344f"/></svg>
@@ -479,7 +523,7 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     ['Rasca y gana', 'Una tarjeta con un premio escondido. Rasca con el dedo y descubre qué te ganaste. Solo hay un intento, así que rasca con cariño.'],
     ['Nueve fotos, nueve meses', 'Nueve fotos de lo que hemos vivido, en orden. Míralas despacito y llega hasta el final, que ahí te dejé algo.'],
     ['Un frasco de papelitos', 'Un frasco lleno de papelitos para abrir cuando los necesites, y nueve estrellas cuidando el cielo. Hay uno para cada momento.'],
-    ['Un deseo', 'Pide esta noche un deseo para nosotros. Yo pido el mío y algún día nos contamos si se cumplieron.'],
+    ['Nuestra ruta de planes', 'Elige y ordena nueve planes para hacer juntos: los que te propongo o los que tú inventes. Cuando completes los nueve, me llegan solitos al correo.'],
     ['Los detalles', 'Hoy fíjate en algo pequeño que hago por ti. Hay más de los que crees, y los hago con gusto.'],
     ['Cupón de masaje', 'Vale por quince minutos de masaje. Canjeable cuando el día te haya pesado.'],
     ['Una pregunta', '¿En qué momento supiste que esto era especial? Cuéntamelo hoy, quiero guardar tu respuesta.'],
@@ -926,17 +970,17 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
   function openModal(veil, focusEl) { xReturn = document.activeElement; veil.classList.add('on'); focusEl.focus(); }
   function closeExtra() {
     var any = false;
-    ['ctVeil', 'scVeil', 'stVeil'].forEach(function (id) {
+    ['ctVeil', 'scVeil', 'stVeil', 'rtVeil'].forEach(function (id) {
       var v = document.getElementById(id);
       if (v.classList.contains('on')) { v.classList.remove('on'); any = true; }
     });
     if (any && xReturn && xReturn.focus) xReturn.focus();
   }
-  ['ctVeil', 'scVeil', 'stVeil'].forEach(function (id) {
+  ['ctVeil', 'scVeil', 'stVeil', 'rtVeil'].forEach(function (id) {
     var v = document.getElementById(id);
     v.addEventListener('keydown', function (e) { trapTab(v, e); });
   });
-  ['ctClose', 'scClose', 'stClose', 'stDone'].forEach(function (id) {
+  ['ctClose', 'scClose', 'stClose', 'stDone', 'rtClose'].forEach(function (id) {
     document.getElementById(id).addEventListener('click', closeExtra);
   });
 
@@ -1371,12 +1415,120 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     trapTab(jr.card.hidden ? jr.veil : jr.card, e);
   });
 
+  // ----- Día 9: ruta de planes (se envía al correo de él con Web3Forms) -----
+  // Llave pública de Web3Forms (web3forms.com): hace que el mensaje llegue al correo con el que se creó.
+  var WEB3FORMS_KEY = '';
+  var RT_SUGGEST = ['Hamburguesitas en RBD', 'Ir al cine', 'Comer sushi', 'Noche de películas en casa', 'Helado y caminata', 'Picnic en el parque', 'Cocinar juntos', 'Ver el atardecer', 'Visitar gatitos', 'Jugar videojuegos juntos', 'Desayuno sorpresa', 'Bailar en la sala'];
+  var RT_MAX = 9;
+  store.ruta = store.ruta || { plans: [], sent: false };
+  store.ruta.plans = Array.isArray(store.ruta.plans) ? store.ruta.plans.slice(0, RT_MAX) : [];
+  var rt = {
+    veil: document.getElementById('rtVeil'), title: document.getElementById('rtTitle'), count: document.getElementById('rtCount'),
+    bar: document.getElementById('rtBar'), chips: document.getElementById('rtChips'), form: document.getElementById('rtForm'),
+    input: document.getElementById('rtIn'), list: document.getElementById('rtList'), msg: document.getElementById('rtMsg'),
+    send: document.getElementById('rtSend')
+  };
+  var rtSending = false, rtFocus = null;
+  function rtChange() { store.ruta.sent = false; save(); rt.msg.textContent = ''; renderRuta(); }
+  function rtHas(txt) { return store.ruta.plans.some(function (p) { return p.toLowerCase() === txt.toLowerCase(); }); }
+  function rtAddPlan(txt) {
+    txt = String(txt).replace(/\s+/g, ' ').trim();
+    if (!txt) return false;
+    if (store.ruta.plans.length >= RT_MAX) { rt.msg.textContent = 'Ya tienes tus nueve planes. Quita uno para cambiarlo.'; return false; }
+    if (rtHas(txt)) { rt.msg.textContent = 'Ese plan ya está en tu ruta.'; return false; }
+    store.ruta.plans.push(txt); rtChange();
+    return true;
+  }
+  function renderRuta() {
+    var plans = store.ruta.plans, n = plans.length, full = n >= RT_MAX;
+    rt.count.textContent = n + ' de ' + RT_MAX + ' planes';
+    rt.bar.style.width = (n / RT_MAX * 100) + '%';
+    rt.chips.textContent = '';
+    RT_SUGGEST.forEach(function (s) {
+      if (rtHas(s)) return;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'rt-chip'; b.textContent = s; b.disabled = full;
+      b.addEventListener('click', function () { rtAddPlan(s); });
+      rt.chips.appendChild(b);
+    });
+    rt.input.disabled = full; document.getElementById('rtAdd').disabled = full;
+    rt.list.textContent = '';
+    if (!n) {
+      var e = document.createElement('li'); e.className = 'rt-empty'; e.textContent = 'Aún no hay planes. Toca uno de arriba o escribe el tuyo.'; rt.list.appendChild(e);
+    }
+    plans.forEach(function (p, i) {
+      var li = document.createElement('li'); li.className = 'rt-item';
+      var num = document.createElement('span'); num.className = 'rt-n'; num.textContent = i + 1; num.setAttribute('aria-hidden', 'true');
+      var t = document.createElement('span'); t.className = 'rt-t'; t.textContent = p;
+      var ctl = document.createElement('span'); ctl.className = 'rt-ctl';
+      [['up', '↑', 'Subir', i === 0], ['down', '↓', 'Bajar', i === n - 1], ['del', '✕', 'Quitar', false]].forEach(function (a) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'rt-b'; b.textContent = a[1]; b.disabled = a[3];
+        b.setAttribute('aria-label', a[2] + ': ' + p); b.dataset.i = i; b.dataset.a = a[0];
+        b.addEventListener('click', function () { rtAct(i, a[0]); });
+        ctl.appendChild(b);
+      });
+      li.appendChild(num); li.appendChild(t); li.appendChild(ctl); rt.list.appendChild(li);
+    });
+    rt.send.disabled = rtSending || n !== RT_MAX;
+    rt.send.textContent = rtSending ? 'Enviando…' : store.ruta.sent ? 'Enviar de nuevo' : 'Enviar nuestra ruta';
+    if (rtFocus) {
+      var el = rt.list.querySelector('[data-i="' + rtFocus.i + '"][data-a="' + rtFocus.a + '"]:not(:disabled)') || rt.list.querySelector('.rt-b:not(:disabled)') || rt.input;
+      rtFocus = null; if (el && el.focus) el.focus();
+    }
+  }
+  function rtAct(i, a) {
+    var p = store.ruta.plans;
+    if (a === 'del') { p.splice(i, 1); rtFocus = { i: Math.min(i, p.length - 1), a: 'del' }; }
+    else if (a === 'up' && i > 0) { var t = p[i]; p[i] = p[i - 1]; p[i - 1] = t; rtFocus = { i: i - 1, a: 'up' }; }
+    else if (a === 'down' && i < p.length - 1) { var u = p[i]; p[i] = p[i + 1]; p[i + 1] = u; rtFocus = { i: i + 1, a: 'down' }; }
+    rtChange();
+  }
+  function sendRuta() {
+    var plans = store.ruta.plans;
+    if (rtSending || plans.length !== RT_MAX) return;
+    if (!WEB3FORMS_KEY) { rt.msg.textContent = 'El envío todavía no está conectado. Avísale a tu rey.'; return; }
+    rtSending = true; rt.msg.textContent = ''; renderRuta();
+    var lines = plans.map(function (p, i) { return (i + 1) + '. ' + p; }).join('\n');
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: 'Nuestra ruta de planes ♥',
+        from_name: 'Calendario de adviento',
+        message: 'Tiquita armó nuestra ruta de ' + RT_MAX + ' planes, en este orden:\n\n' + lines + '\n\nEnviado desde el calendario de adviento.',
+        botcheck: ''
+      })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.success) throw new Error('send');
+      store.ruta.sent = true; save(); rtSending = false;
+      rt.msg.textContent = '¡Listo! Tu ruta ya va en camino a tu rey ♥';
+      renderRuta(); floatHearts(36);
+    }).catch(function () {
+      rtSending = false;
+      rt.msg.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo otra vez; tu ruta quedó guardada.';
+      renderRuta();
+    });
+  }
+  rt.form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (rtAddPlan(rt.input.value)) { rt.input.value = ''; if (!rt.input.disabled) rt.input.focus(); }
+  });
+  rt.send.addEventListener('click', sendRuta);
+  function openRuta() {
+    rt.msg.textContent = store.ruta.sent ? 'Tu ruta ya fue enviada. Si la cambias, puedes enviarla otra vez.' : '';
+    renderRuta();
+    openModal(rt.veil, rt.title);
+  }
+
   var ACTIONS = {
     3: { label: 'Jugar ahora', run: openQuiz },
     4: { label: 'Acariciar al gato', run: openCat },
     5: { label: 'Rascar mi tarjeta', run: openScratch },
     6: { label: 'Ver las fotos', run: openStory },
-    7: { label: 'Abrir el frasco', run: openJar }
+    7: { label: 'Abrir el frasco', run: openJar },
+    8: { label: 'Armar nuestra ruta', run: openRuta }
   };
 
   renderCount();

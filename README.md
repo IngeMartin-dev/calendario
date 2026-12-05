@@ -46,3 +46,7 @@ Cada caja se abre solo si ya llegó su fecha (00:00, hora de Bogotá) y además 
 ## Caja 8: frasco de papelitos
 
 Nueve papelitos "Ábreme cuando…" dentro de un frasco, con el atardecer que se vuelve noche y nueve estrellas que se van apagando al leer cada papelito. Los textos están en `JAR_PAPERS` y `JAR_END` dentro de `index.html`.
+
+## Caja 9: ruta de planes
+
+Ella elige y ordena 9 planes (los sugeridos en `RT_SUGGEST` o los que escriba) y al completar los nueve se envían por correo con Web3Forms. Para activarlo: entra a web3forms.com, escribe el Gmail donde quieres recibirlos, copia la llave que te llega y pégala en `WEB3FORMS_KEY` dentro de `index.html`. Mientras esté vacía, el botón avisa que el envío no está conectado.
