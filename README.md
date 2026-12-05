@@ -50,3 +50,7 @@ Nueve papelitos "Ábreme cuando…" dentro de un frasco, con el atardecer que se
 ## Caja 9: ruta de planes
 
 Ella elige y ordena 9 planes (los sugeridos en `RT_SUGGEST` o los que escriba) y al completar los nueve se envían por correo con Web3Forms. Para activarlo: entra a web3forms.com, escribe el Gmail donde quieres recibirlos, copia la llave que te llega y pégala en `WEB3FORMS_KEY` dentro de `index.html`. Mientras esté vacía, el botón avisa que el envío no está conectado.
+
+## Caja 10: árbol de Navidad y carta a Santa
+
+Ella decora un árbol (10 tipos de adorno, 5 colores de árbol, luces; los adornos se arrastran y todo se guarda en su teléfono). Al terminar escribe una carta a Santa con 3 deseos que se envía por correo con la misma llave de Web3Forms (`WEB3FORMS_KEY`). Los adornos están en `AR_ORN` y los colores en `AR_TREES`.

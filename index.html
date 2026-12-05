@@ -267,6 +267,36 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
 .rt-msg{margin:0;text-align:center;font-weight:700;font-size:15px;color:var(--wine);min-height:1.3em}
 .rt-send{align-self:center}
 .rt-send:disabled{opacity:.45;cursor:default}
+.ar-stage{position:relative;flex:none;align-self:center;width:min(100%,330px);aspect-ratio:300/360;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#27306b,#0f1237 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.08);transition:width .4s ease}
+.ar-stage.small{width:min(100%,210px)}
+.ar-stage svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.ar-bg i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.8;animation:tw 3.4s ease-in-out infinite;pointer-events:none}
+.ar-it{cursor:grab}
+.ar-it.drag{cursor:grabbing;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.ar-bulb{animation:tw 1.8s ease-in-out infinite}
+.ar-lights{transition:opacity .4s ease}
+.ar-lights.off{opacity:0}
+.ar-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ar-tool{width:50px;height:50px;padding:5px;border:2px solid #e0c9b0;border-radius:14px;background:#1a1d4a;cursor:pointer;transition:transform .15s ease,border-color .15s ease}
+.ar-tool svg{width:100%;height:100%;display:block}
+.ar-tool.on{border-color:var(--wine);transform:translateY(-3px);box-shadow:0 0 0 3px rgba(139,35,57,.25)}
+.ar-tool:focus-visible,.ar-o:focus-visible,.ar-col:focus-visible,.ar-in:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+.ar-opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.ar-colors{display:flex;gap:6px;margin-right:4px}
+.ar-col{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #e0c9b0;background:var(--c);cursor:pointer}
+.ar-col.on{box-shadow:0 0 0 3px var(--wine)}
+.ar-o{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--wine);background:none;color:var(--wine);font:700 14px var(--sans);cursor:pointer}
+.ar-o[aria-pressed="true"]{background:var(--wine);color:var(--cream)}
+.ar-o:disabled{opacity:.4;cursor:default}
+.ar-sec[hidden]{display:none}
+.ar-sec{display:flex;flex-direction:column;gap:14px}
+.ar-letter{display:flex;flex-direction:column;gap:10px;padding:18px 18px 14px;border-radius:6px 6px 14px 14px;background:#fffaf0 repeating-linear-gradient(transparent 0 31px,rgba(139,35,57,.08) 31px 32px);box-shadow:0 6px 18px rgba(58,20,34,.15)}
+.ar-dear{margin:0;font-family:var(--serif);font-style:italic;font-weight:700;font-size:26px;color:var(--wine)}
+.ar-lt{margin:0;font-family:var(--serif);font-size:20px;line-height:1.35}
+.ar-lab{display:flex;flex-direction:column;gap:4px;font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}
+.ar-in{min-height:48px;padding:0 14px;border:2px solid #e0c9b0;border-radius:12px;background:#fff;color:var(--ink);font:600 16px var(--sans);text-transform:none;letter-spacing:0}
+.ar-sign{margin:4px 0 0;text-align:right;font-family:var(--serif);font-style:italic;font-weight:700;font-size:22px;color:var(--wine)}
+@media (prefers-reduced-motion:reduce){.ar-bg i,.ar-bulb{animation:none}}
 </style>
 </head>
 <body>
@@ -497,6 +527,48 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
   </div>
 </div>
 
+<div class="qveil" id="arVeil" role="dialog" aria-modal="true" aria-labelledby="arTitle">
+  <div class="quiz">
+    <div class="q-top">
+      <span class="q-count" id="arStep">Paso 1 de 2</span>
+      <button type="button" class="q-x" id="arClose" aria-label="Cerrar">&times;</button>
+    </div>
+    <h2 class="q-title c" id="arTitle" tabindex="-1">Decora tu árbol</h2>
+    <div class="ar-stage" id="arStage">
+      <div class="ar-bg" id="arBg" aria-hidden="true"></div>
+      <svg id="arSvg" viewBox="0 0 300 360" role="img" aria-label="Tu árbol de Navidad"></svg>
+    </div>
+    <section class="ar-sec" id="arDeco">
+      <p class="rt-sub" style="text-align:center">Elige un adorno y toca el árbol para colgarlo. Arrastra los que ya pusiste para moverlos.</p>
+      <div class="ar-tools" id="arTools" role="group" aria-label="Adornos"></div>
+      <div class="ar-opts">
+        <div class="ar-colors" id="arColors" role="group" aria-label="Color del árbol"></div>
+        <button type="button" class="ar-o" id="arLights" aria-pressed="true">Luces</button>
+        <button type="button" class="ar-o" id="arRand">Al azar</button>
+        <button type="button" class="ar-o" id="arUndo">Deshacer</button>
+        <button type="button" class="ar-o" id="arClear">Borrar todo</button>
+      </div>
+      <p class="rt-msg" id="arHint" role="status" aria-live="polite"></p>
+      <button type="button" class="q-btn" id="arDone" style="align-self:center">Ya terminé mi árbol</button>
+    </section>
+    <section class="ar-sec" id="arLetter" hidden>
+      <div class="ar-letter">
+        <p class="ar-dear">Querido Santa Claus:</p>
+        <p class="ar-lt">Este año me porté bien, casi siempre. Lo que más quiero para esta Navidad es:</p>
+        <label class="ar-lab">Deseo 1<input class="ar-in" id="arW1" type="text" maxlength="80" autocomplete="off"></label>
+        <label class="ar-lab">Deseo 2<input class="ar-in" id="arW2" type="text" maxlength="80" autocomplete="off"></label>
+        <label class="ar-lab">Deseo 3<input class="ar-in" id="arW3" type="text" maxlength="80" autocomplete="off"></label>
+        <p class="ar-sign">Con cariño, Tiquita</p>
+      </div>
+      <p class="rt-msg" id="arMsg" role="status" aria-live="polite"></p>
+      <div class="q-btns">
+        <button type="button" class="q-btn ghost" id="arBack">Volver al árbol</button>
+        <button type="button" class="q-btn" id="arSend" disabled>Enviar mi carta</button>
+      </div>
+    </section>
+  </div>
+</div>
+
 <div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="sTag">
   <div class="secret">
     <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z" fill="#c0344f"/></svg>
@@ -524,7 +596,7 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     ['Nueve fotos, nueve meses', 'Nueve fotos de lo que hemos vivido, en orden. Míralas despacito y llega hasta el final, que ahí te dejé algo.'],
     ['Un frasco de papelitos', 'Un frasco lleno de papelitos para abrir cuando los necesites, y nueve estrellas cuidando el cielo. Hay uno para cada momento.'],
     ['Nuestra ruta de planes', 'Elige y ordena nueve planes para hacer juntos: los que te propongo o los que tú inventes. Cuando completes los nueve, me llegan solitos al correo.'],
-    ['Los detalles', 'Hoy fíjate en algo pequeño que hago por ti. Hay más de los que crees, y los hago con gusto.'],
+    ['Tu árbol de Navidad', 'Un arbolito esperando tus adornos. Decóralo bien bonito, a tu gusto, y cuando termines escríbele una carta a Santa Claus con tres deseos. A mí también me llega una copia.'],
     ['Cupón de masaje', 'Vale por quince minutos de masaje. Canjeable cuando el día te haya pesado.'],
     ['Una pregunta', '¿En qué momento supiste que esto era especial? Cuéntamelo hoy, quiero guardar tu respuesta.'],
     ['Cupón de cita sorpresa', 'Vale por una cita planeada por mí. Tú solo tienes que arreglarte y dejarte llevar.'],
@@ -970,13 +1042,13 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
   function openModal(veil, focusEl) { xReturn = document.activeElement; veil.classList.add('on'); focusEl.focus(); }
   function closeExtra() {
     var any = false;
-    ['ctVeil', 'scVeil', 'stVeil', 'rtVeil'].forEach(function (id) {
+    ['ctVeil', 'scVeil', 'stVeil', 'rtVeil', 'arVeil'].forEach(function (id) {
       var v = document.getElementById(id);
       if (v.classList.contains('on')) { v.classList.remove('on'); any = true; }
     });
     if (any && xReturn && xReturn.focus) xReturn.focus();
   }
-  ['ctVeil', 'scVeil', 'stVeil', 'rtVeil'].forEach(function (id) {
+  ['ctVeil', 'scVeil', 'stVeil', 'rtVeil', 'arVeil'].forEach(function (id) {
     var v = document.getElementById(id);
     v.addEventListener('keydown', function (e) { trapTab(v, e); });
   });
@@ -1522,13 +1594,243 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
     openModal(rt.veil, rt.title);
   }
 
+  // ----- Día 10: árbol de Navidad y carta a Santa (se envía con Web3Forms) -----
+  function arStarPath(R, r) {
+    var d = '';
+    for (var k = 0; k < 10; k++) {
+      var a = -Math.PI / 2 + k * Math.PI / 5, rad = k % 2 ? r : R;
+      d += (k ? 'L' : 'M') + (Math.cos(a) * rad).toFixed(2) + ' ' + (Math.sin(a) * rad).toFixed(2);
+    }
+    return d + 'Z';
+  }
+  function arBall(c) { return '<circle r="10" fill="' + c + '"/><circle cx="-3.5" cy="-3.5" r="3" fill="#fff" opacity=".55"/><rect x="-3.5" y="-14" width="7" height="5" rx="1.5" fill="#d9a24a"/>'; }
+  var AR_ORN = [
+    ['bola-roja', 'Bola roja', arBall('#d6334f')],
+    ['bola-dorada', 'Bola dorada', arBall('#e9bd6f')],
+    ['bola-rosa', 'Bola rosada', arBall('#f08fb0')],
+    ['bola-azul', 'Bola azul', arBall('#4a8fd6')],
+    ['estrella', 'Estrella', '<path d="' + arStarPath(12, 5) + '" fill="#ffd45a" stroke="#fff0b3" stroke-width="1" stroke-linejoin="round"/>'],
+    ['corazon', 'Corazón', '<path d="M0 10C-15 0-12-11-6-11-3-11 0-8 0-6 0-8 3-11 6-11 12-11 15 0 0 10Z" fill="#e0425f"/>'],
+    ['baston', 'Bastón de caramelo', '<path d="M2 12V-4a6 6 0 1 0-12 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M2 12V-4a6 6 0 1 0-12 0" fill="none" stroke="#d6334f" stroke-width="5" stroke-dasharray="3 4"/>'],
+    ['gatito', 'Gatito amarillo', '<path d="M-10-4L-9-14-3-8ZM10-4L9-14 3-8Z" fill="#f2b632"/><circle r="11" fill="#f2b632"/><circle cx="-4" cy="-1" r="1.4" fill="#3a1422"/><circle cx="4" cy="-1" r="1.4" fill="#3a1422"/><path d="M-1.5 3h3L0 5Z" fill="#c0344f"/>'],
+    ['mono', 'Moño', '<path d="M0 0L-12-8V8ZM0 0L12-8V8Z" fill="#e0425f"/><circle r="3.2" fill="#b02848"/>'],
+    ['copo', 'Copo de nieve', '<g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M0-11V11M-9.5-5.5l19 11M-9.5 5.5l19-11"/></g>']
+  ];
+  var AR_TREES = [['Verde', '#1f7a4d', '#2f9a65'], ['Verde bosque', '#165a3a', '#238057'], ['Azul', '#2f6f9a', '#4a92c0'], ['Blanco', '#e6eff7', '#ffffff'], ['Rosa', '#d8708f', '#ef95b0']];
+  var AR_MAX = 45;
+  store.arbol = store.arbol || {};
+  var AB = store.arbol;
+  AB.items = Array.isArray(AB.items) ? AB.items.slice(0, AR_MAX) : [];
+  AB.tree = typeof AB.tree === 'number' && AR_TREES[AB.tree] ? AB.tree : 0;
+  AB.lights = AB.lights !== false;
+  AB.wishes = Array.isArray(AB.wishes) ? AB.wishes.slice(0, 3) : [];
+  while (AB.wishes.length < 3) AB.wishes.push('');
+  AB.sent = !!AB.sent;
+  var NS = 'http://www.w3.org/2000/svg';
+  var ar = {
+    veil: document.getElementById('arVeil'), title: document.getElementById('arTitle'), step: document.getElementById('arStep'),
+    stage: document.getElementById('arStage'), svg: document.getElementById('arSvg'), bg: document.getElementById('arBg'),
+    deco: document.getElementById('arDeco'), letter: document.getElementById('arLetter'), tools: document.getElementById('arTools'),
+    colors: document.getElementById('arColors'), lights: document.getElementById('arLights'), rand: document.getElementById('arRand'),
+    undo: document.getElementById('arUndo'), clear: document.getElementById('arClear'), hint: document.getElementById('arHint'),
+    done: document.getElementById('arDone'), msg: document.getElementById('arMsg'), back: document.getElementById('arBack'),
+    send: document.getElementById('arSend'), w: [1, 2, 3].map(function (n) { return document.getElementById('arW' + n); })
+  };
+  var arTool = 0, arSending = false, arDrag = null, arJustDragged = false, arClearTimer = null;
+  var arItemsG, arLightsG, arTreeG;
+  function arEl(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function arInTree(x, y) {
+    if (y < 52 || y > 302) return false;
+    var hw = (y - 40) / 260 * 108;
+    return Math.abs(x - 150) <= hw;
+  }
+  function arPt(e) {
+    var pt = ar.svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    var q = pt.matrixTransform(ar.svg.getScreenCTM().inverse());
+    return { x: q.x, y: q.y };
+  }
+  function arOrnById(id) { for (var i = 0; i < AR_ORN.length; i++) if (AR_ORN[i][0] === id) return AR_ORN[i]; return AR_ORN[0]; }
+
+  (function buildArbol() {
+    for (var s = 0; s < 40; s++) {
+      var d = document.createElement('i');
+      d.style.left = (Math.random() * 100).toFixed(1) + '%'; d.style.top = (Math.random() * 70).toFixed(1) + '%';
+      d.style.animationDelay = (Math.random() * 3.4).toFixed(2) + 's';
+      ar.bg.appendChild(d);
+    }
+    // nieve y piso
+    arEl('ellipse', { cx: 150, cy: 348, rx: 140, ry: 16, fill: '#eef3ff' }, ar.svg);
+    arEl('rect', { x: 134, y: 304, width: 32, height: 40, rx: 3, fill: '#6b4226' }, ar.svg);
+    arTreeG = arEl('g', {}, ar.svg);
+    ['M150 24L212 124Q216 132 206 132H94Q84 132 88 124Z', 'M150 84L236 208Q242 218 230 218H70Q58 218 64 208Z', 'M150 152L262 300Q270 312 256 312H44Q30 312 38 300Z'].forEach(function (d) {
+      arEl('path', { d: d, class: 'ar-tier', 'stroke-width': 3, 'stroke-linejoin': 'round' }, arTreeG);
+    });
+    arLightsG = arEl('g', { class: 'ar-lights' }, ar.svg);
+    [[100, 132, 150, 158, 200, 132], [72, 218, 150, 252, 228, 218], [48, 304, 150, 336, 252, 304]].forEach(function (c, ci) {
+      arEl('path', { d: 'M' + c[0] + ' ' + c[1] + 'Q' + c[2] + ' ' + c[3] + ' ' + c[4] + ' ' + c[5], fill: 'none', stroke: '#222', 'stroke-width': 1.2 }, arLightsG);
+      var cols = ['#ff5a5a', '#ffd45a', '#6ee0ff', '#ff9ad5', '#9dff8a'];
+      for (var k = 0; k <= 8; k++) {
+        var t = (k + 0.5) / 9.0, u = 1 - t;
+        var x = u * u * c[0] + 2 * u * t * c[2] + t * t * c[4], y = u * u * c[1] + 2 * u * t * c[3] + t * t * c[5];
+        var b = arEl('circle', { cx: x.toFixed(1), cy: (y + 3).toFixed(1), r: 3.6, fill: cols[(k + ci) % 5], class: 'ar-bulb' }, arLightsG);
+        b.style.animationDelay = ((k * 0.23 + ci * 0.4) % 1.8).toFixed(2) + 's';
+        b.style.filter = 'drop-shadow(0 0 4px ' + cols[(k + ci) % 5] + ')';
+      }
+    });
+    arItemsG = arEl('g', {}, ar.svg);
+    var star = arEl('g', { transform: 'translate(150 26)', style: 'filter:drop-shadow(0 0 8px #ffd45a)' }, ar.svg);
+    arEl('path', { d: arStarPath(17, 7), fill: '#ffd45a', stroke: '#fff0b3', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, star);
+    // herramientas
+    AR_ORN.forEach(function (o, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ar-tool'; b.setAttribute('aria-label', o[1]); b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<svg viewBox="-16 -16 32 32" aria-hidden="true">' + o[2] + '</svg>';
+      b.addEventListener('click', function () { arTool = i; arSyncTools(); });
+      ar.tools.appendChild(b);
+    });
+    AR_TREES.forEach(function (t, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ar-col'; b.style.setProperty('--c', t[1]); b.setAttribute('aria-label', 'Árbol ' + t[0].toLowerCase());
+      b.addEventListener('click', function () { AB.tree = i; AB.sent = false; save(); arSyncTree(); });
+      ar.colors.appendChild(b);
+    });
+  })();
+
+  function arSyncTools() {
+    Array.prototype.forEach.call(ar.tools.children, function (b, i) { b.classList.toggle('on', i === arTool); b.setAttribute('aria-pressed', i === arTool ? 'true' : 'false'); });
+  }
+  function arSyncTree() {
+    var t = AR_TREES[AB.tree];
+    Array.prototype.forEach.call(arTreeG.children, function (p) { p.setAttribute('fill', t[1]); p.setAttribute('stroke', t[2]); });
+    Array.prototype.forEach.call(ar.colors.children, function (b, i) { b.classList.toggle('on', i === AB.tree); b.setAttribute('aria-pressed', i === AB.tree ? 'true' : 'false'); });
+  }
+  function arSyncLights() { arLightsG.classList.toggle('off', !AB.lights); ar.lights.setAttribute('aria-pressed', AB.lights ? 'true' : 'false'); }
+  function arRenderItems() {
+    arItemsG.textContent = '';
+    AB.items.forEach(function (it, i) {
+      var g = arEl('g', { class: 'ar-it', transform: 'translate(' + it.x.toFixed(1) + ' ' + it.y.toFixed(1) + ')' }, arItemsG);
+      arEl('circle', { r: 17, fill: 'transparent' }, g);
+      var inner = arEl('g', {}, g); inner.innerHTML = arOrnById(it.t)[2];
+      g.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        arDrag = { i: i, g: g, moved: false };
+        g.classList.add('drag'); try { g.setPointerCapture(e.pointerId); } catch (x) {}
+      });
+      g.addEventListener('pointermove', function (e) {
+        if (!arDrag || arDrag.g !== g) return;
+        var p = arPt(e);
+        if (!arInTree(p.x, p.y)) return;
+        it.x = p.x; it.y = p.y; arDrag.moved = true;
+        g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+      });
+      var end = function () {
+        if (!arDrag || arDrag.g !== g) return;
+        g.classList.remove('drag');
+        if (arDrag.moved) { arJustDragged = true; setTimeout(function () { arJustDragged = false; }, 80); AB.sent = false; save(); }
+        arDrag = null;
+      };
+      g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+    });
+    ar.undo.disabled = !AB.items.length; ar.clear.disabled = !AB.items.length;
+    ar.hint.textContent = AB.items.length ? AB.items.length + (AB.items.length === 1 ? ' adorno' : ' adornos') + ' en tu árbol' : 'Tu árbol está esperando sus adornos.';
+  }
+  function arPlace(x, y) {
+    if (AB.items.length >= AR_MAX) { ar.hint.textContent = 'Ya no caben más adornos. Quita alguno con "Deshacer".'; return; }
+    if (!arInTree(x, y)) { ar.hint.textContent = 'Cuélgalo sobre el árbol.'; return; }
+    AB.items.push({ t: AR_ORN[arTool][0], x: x, y: y }); AB.sent = false; save(); arRenderItems();
+  }
+  ar.svg.addEventListener('click', function (e) {
+    if (arJustDragged || e.target.closest('.ar-it')) return;
+    var p = arPt(e); arPlace(p.x, p.y);
+  });
+  ar.rand.addEventListener('click', function () {
+    for (var n = 0; n < 40; n++) {
+      var y = 60 + Math.random() * 236, hw = (y - 40) / 260 * 96, x = 150 + (Math.random() * 2 - 1) * hw;
+      if (arInTree(x, y)) { arPlace(x, y); return; }
+    }
+  });
+  ar.undo.addEventListener('click', function () { AB.items.pop(); AB.sent = false; save(); arRenderItems(); });
+  ar.clear.addEventListener('click', function () {
+    if (ar.clear.dataset.sure) {
+      clearTimeout(arClearTimer); delete ar.clear.dataset.sure; ar.clear.textContent = 'Borrar todo';
+      AB.items = []; AB.sent = false; save(); arRenderItems();
+    } else {
+      ar.clear.dataset.sure = '1'; ar.clear.textContent = '¿Seguro? Toca otra vez';
+      arClearTimer = setTimeout(function () { delete ar.clear.dataset.sure; ar.clear.textContent = 'Borrar todo'; }, 3000);
+    }
+  });
+  ar.lights.addEventListener('click', function () { AB.lights = !AB.lights; save(); arSyncLights(); });
+
+  function arStep(n) {
+    var two = n === 2;
+    ar.deco.hidden = two; ar.letter.hidden = !two;
+    ar.stage.classList.toggle('small', two);
+    ar.step.textContent = 'Paso ' + n + ' de 2';
+    ar.title.textContent = two ? 'Carta a Santa Claus' : 'Decora tu árbol';
+    if (two) {
+      AB.lights = true; save(); arSyncLights();
+      ar.w.forEach(function (inp, i) { inp.value = AB.wishes[i]; });
+      ar.msg.textContent = AB.sent ? 'Tu carta ya fue enviada. Si la cambias, puedes enviarla otra vez.' : '';
+      arSyncSend();
+    }
+    ar.title.focus();
+  }
+  function arWishesOk() { return AB.wishes.every(function (w) { return w.replace(/\s+/g, ' ').trim().length > 0; }); }
+  function arSyncSend() {
+    ar.send.disabled = arSending || !arWishesOk();
+    ar.send.textContent = arSending ? 'Enviando…' : AB.sent ? 'Enviar de nuevo' : 'Enviar mi carta';
+  }
+  ar.w.forEach(function (inp, i) {
+    inp.addEventListener('input', function () { AB.wishes[i] = inp.value; AB.sent = false; save(); ar.msg.textContent = ''; arSyncSend(); });
+  });
+  ar.done.addEventListener('click', function () { arStep(2); floatHearts(24); });
+  ar.back.addEventListener('click', function () { arStep(1); });
+  ar.send.addEventListener('click', function () {
+    if (arSending || !arWishesOk()) return;
+    if (!WEB3FORMS_KEY) { ar.msg.textContent = 'El envío todavía no está conectado. Avísale a tu rey.'; return; }
+    arSending = true; ar.msg.textContent = ''; arSyncSend();
+    var lines = AB.wishes.map(function (w, i) { return (i + 1) + '. ' + w.replace(/\s+/g, ' ').trim(); }).join('\n');
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: 'Carta a Santa Claus de Tiquita 🎅',
+        from_name: 'Calendario de adviento',
+        message: 'Querido Santa Claus (y querido rey):\n\nTiquita escribió su carta con tres deseos para esta Navidad:\n\n' + lines + '\n\nSu árbol quedó con ' + AB.items.length + ' adornos.\n\nEnviado desde el calendario de adviento.',
+        botcheck: ''
+      })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.success) throw new Error('send');
+      AB.sent = true; save(); arSending = false;
+      ar.msg.textContent = '¡Listo! Santa ya tiene tu carta, y tu rey también ♥';
+      arSyncSend(); floatHearts(40);
+    }).catch(function () {
+      arSending = false;
+      ar.msg.textContent = 'No se pudo enviar. Revisa tu conexión e inténtalo otra vez; tu carta quedó guardada.';
+      arSyncSend();
+    });
+  });
+  document.getElementById('arClose').addEventListener('click', closeExtra);
+  function openArbol() {
+    arSyncTools(); arSyncTree(); arSyncLights(); arRenderItems();
+    arStep(1);
+    openModal(ar.veil, ar.title);
+  }
+
   var ACTIONS = {
     3: { label: 'Jugar ahora', run: openQuiz },
     4: { label: 'Acariciar al gato', run: openCat },
     5: { label: 'Rascar mi tarjeta', run: openScratch },
     6: { label: 'Ver las fotos', run: openStory },
     7: { label: 'Abrir el frasco', run: openJar },
-    8: { label: 'Armar nuestra ruta', run: openRuta }
+    8: { label: 'Armar nuestra ruta', run: openRuta },
+    9: { label: 'Decorar mi árbol', run: openArbol }
   };
 
   renderCount();
