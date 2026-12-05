@@ -41,7 +41,7 @@ Las imágenes de los premios son `fotos/quiz-emm.jpg` (5 a 7), `fotos/quiz-casi.
 
 ## Liberar cajas a mano
 
-Cada caja se abre solo si ya llegó su fecha (00:00, hora de Bogotá) y además está liberada. La variable `LIBERADAS` en `index.html` guarda el último día autorizado: `8` significa que hasta el día 9 está listo. Para liberar el siguiente día se sube ese número en 1 y se hace push; ella lo ve al recargar la página. `?todos=1` sigue abriéndolo todo para probar.
+Cada caja se abre solo si ya llegó su fecha (00:00, hora de Bogotá) y además está liberada. La variable `LIBERADAS` en `index.html` guarda el último día autorizado: `9` significa que hasta el día 10 está listo. Para liberar el siguiente día se sube ese número en 1 y se hace push; ella lo ve al recargar la página. `?todos=1` sigue abriéndolo todo para probar.
 
 ## Caja 8: frasco de papelitos
 

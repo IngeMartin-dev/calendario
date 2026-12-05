@@ -644,7 +644,7 @@ footer p{margin:0;font-family:var(--serif);font-style:italic;font-weight:600;fon
   // LIBERADAS: último día que ya está terminado y autorizado (0 = día 1, 6 = día 7).
   // Una caja se abre solo si su fecha ya llegó (00:00 Bogotá) Y está liberada.
   // Para liberar el día siguiente, se sube este número y se hace push.
-  var LIBERADAS = 8;
+  var LIBERADAS = 9;
   function isUnlocked(i) { return unlockAll || (i <= LIBERADAS && todayIndex() >= i); }
   function longDate(i) { var d = new Date(2026, 10, 27 + i); return d.getDate() + ' de ' + MONTHS_LONG[d.getMonth()]; }
   function shortDate(i) { var d = new Date(2026, 10, 27 + i); return d.getDate() + ' ' + MONTHS[d.getMonth()]; }
